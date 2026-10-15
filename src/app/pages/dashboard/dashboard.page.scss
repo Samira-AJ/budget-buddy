@@ -61,6 +61,62 @@ ion-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    /* All dashboard summary cards */
+
+    .summary-grid ion-card {
+        --background: rgba(248, 243, 234, 0.55);
+        --color: #0B1957;
+
+        background: rgba(248, 243, 234, 0.55);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+
+        border: 1px solid rgba(209, 232, 255, 0.85);
+        border-radius: 18px;
+
+        box-shadow: 0 8px 32px rgba(11, 25, 87, 0.06);
+    }
+
+    /* Total Balance */
+
+    .balance-card {
+        --background: rgba(248, 243, 234, 0.55);
+        --color: #0B1957;
+
+        h2,
+        p {
+            color: #0B1957;
+        }
+    }
+
+    /* Monthly Income and Expenses */
+
+    .summary-card {
+        --background: rgba(248, 243, 234, 0.55);
+
+        h2,
+        p {
+            color: #0B1957;
+        }
+    }
+
+    /* Spending Overview */
+
+    .bar-track {
+        background: #D1E8FF;
+    }
+
+    .bar-fill {
+        background: #9ECCFA;
+    }
+
+    /* Recent Transactions */
+
+    .transaction {
+        border-bottom: 1px solid #D1E8FF;
+    }
+
     padding: 16px 0;
     border-bottom: 1px solid #9ECCFA;
 
