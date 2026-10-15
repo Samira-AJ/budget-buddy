@@ -1,13 +1,52 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>wallet</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>My Wallet</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">wallet</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="page-container">
+
+    <h1 class="page-heading">My Wallet</h1>
+    <p class="page-subtitle">
+      Track your balance and transactions.
+    </p>
+
+    <ion-card class="wallet-balance">
+      <ion-card-content>
+        <p>Available Balance</p>
+        <h1>${{ balance.toFixed(2) }}</h1>
+        <p>Your financial overview</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="history-card">
+      <ion-card-content>
+
+        <h2>Transaction History</h2>
+
+        @for (item of transactions; track item.name) {
+        <div class="transaction-row">
+
+          <div>
+            <h3>{{ item.name }}</h3>
+            <p>
+              {{ item.category }} • {{ item.date }}
+            </p>
+          </div>
+
+          <strong>
+            {{ item.amount > 0 ? '+' : '-' }}${{
+            (item.amount < 0 ? -item.amount : item.amount).toFixed(2) }} </strong>
+
+        </div>
+        }
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
 </ion-content>

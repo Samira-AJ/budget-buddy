@@ -1,0 +1,78 @@
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+ion-card {
+    padding: 10px;
+
+    h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0B1957;
+    }
+
+    p {
+        color: #0B1957;
+    }
+}
+
+.balance-card {
+    --background: #0B1957;
+
+    h2,
+    p {
+        color: #F8F3EA;
+    }
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.spending-row {
+    margin-top: 22px;
+
+    span {
+        display: block;
+        margin-bottom: 8px;
+    }
+}
+
+.bar-track {
+    height: 12px;
+    background: #F8F3EA;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #0B1957;
+    border-radius: 10px;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #9ECCFA;
+
+    p {
+        margin: 5px 0 0;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .summary-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}

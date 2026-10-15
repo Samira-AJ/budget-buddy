@@ -1,13 +1,113 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>dashboard</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">dashboard</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="page-container">
+
+    <h1 class="page-heading">Good afternoon!</h1>
+    <p class="page-subtitle">
+      Here's an overview of your finances.
+    </p>
+
+    <div class="summary-grid">
+
+      <ion-card class="balance-card">
+        <ion-card-content>
+          <p>Total Balance</p>
+          <h2>${{ totalBalance.toFixed(2) }}</h2>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-content>
+          <p>Monthly Income</p>
+          <h2>${{ monthlyIncome.toFixed(2) }}</h2>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-content>
+          <p>Monthly Expenses</p>
+          <h2>${{ monthlyExpenses.toFixed(2) }}</h2>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+      <ion-card>
+        <ion-card-content>
+          <h2>Spending Overview</h2>
+          <p>Monthly spending by category</p>
+
+          <div class="spending-row">
+            <span>Food</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 70%">
+              </div>
+            </div>
+          </div>
+
+          <div class="spending-row">
+            <span>Transport</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 45%">
+              </div>
+            </div>
+          </div>
+
+          <div class="spending-row">
+            <span>Bills</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 60%">
+              </div>
+            </div>
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-content>
+          <h2>Quick Actions</h2>
+
+          <ion-button expand="block" routerLink="/add-expense">
+            Add Expense
+          </ion-button>
+
+          <ion-button expand="block" routerLink="/wallet">
+            View Wallet
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <ion-card class="transactions-card">
+      <ion-card-content>
+        <h2>Recent Transactions</h2>
+
+        @for (item of transactions; track item.name) {
+        <div class="transaction">
+          <div>
+            <strong>{{ item.name }}</strong>
+            <p>{{ item.category }}</p>
+          </div>
+
+          <strong>
+            -${{ item.amount.toFixed(2) }}
+          </strong>
+        </div>
+        }
+      </ion-card-content>
+    </ion-card>
+
+  </div>
 </ion-content>

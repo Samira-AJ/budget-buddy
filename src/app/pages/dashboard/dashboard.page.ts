@@ -1,19 +1,33 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  IonContent, IonHeader, IonToolbar,
+  IonTitle, IonButtons, IonMenuButton,
+  IonCard, IonCardContent, IonButton
+} from '@ionic/angular';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.page.html',
   styleUrls: ['./dashboard.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  standalone: true,
+  imports: [
+    IonContent, IonHeader, IonToolbar,
+    IonTitle, IonButtons, IonMenuButton,
+    IonCard, IonCardContent, IonButton,
+    RouterLink
+  ]
 })
-export class DashboardPage implements OnInit {
+export class DashboardPage {
 
-  constructor() { }
+  totalBalance = 4250;
+  monthlyIncome = 5500;
+  monthlyExpenses = 1250;
 
-  ngOnInit() {
-  }
+  transactions = [
+    { name: 'Groceries', category: 'Food', amount: 85 },
+    { name: 'Bus Pass', category: 'Transport', amount: 120 },
+    { name: 'Internet', category: 'Bills', amount: 65 }
+  ];
 
 }
