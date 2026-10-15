@@ -1,0 +1,89 @@
+.login-container {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: #F8F3EA;
+}
+
+.branding {
+    text-align: center;
+    margin-bottom: 30px;
+
+    ion-icon {
+        font-size: 45px;
+        color: #0B1957;
+    }
+
+    h2 {
+        color: #0B1957;
+        font-size: 24px;
+        font-weight: 700;
+    }
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #D1E8FF;
+    padding: 35px;
+    border-radius: 18px;
+
+    h1 {
+        color: #0B1957;
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        text-align: center;
+        color: #0B1957;
+        margin-bottom: 30px;
+    }
+}
+
+.form-group {
+    margin-bottom: 20px;
+
+    label {
+        display: block;
+        color: #0B1957;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    ion-input {
+        --background: #F8F3EA;
+        --padding-start: 14px;
+        --padding-end: 14px;
+        border-radius: 10px;
+        min-height: 48px;
+    }
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 25px;
+
+    a {
+        color: #0B1957;
+        cursor: pointer;
+        font-size: 14px;
+    }
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #0B1957;
+
+    a {
+        color: #0B1957;
+        font-weight: 700;
+        margin-left: 5px;
+    }
+}

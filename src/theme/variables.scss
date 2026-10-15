@@ -1,2 +1,27 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+    /* Brand colours */
+    --app-background: #F8F3EA;
+    --app-primary: #0B1957;
+    --app-accent: #9ECCFA;
+    --app-light-blue: #D1E8FF;
+
+    /* Ionic theme colours */
+    --ion-color-primary: #0B1957;
+    --ion-color-primary-rgb: 11, 25, 87;
+    --ion-color-primary-contrast: #F8F3EA;
+    --ion-color-primary-contrast-rgb: 248, 243, 234;
+    --ion-color-primary-shade: #0B1957;
+    --ion-color-primary-tint: #0B1957;
+
+    --ion-background-color: #F8F3EA;
+    --ion-background-color-rgb: 248, 243, 234;
+
+    --ion-text-color: #0B1957;
+    --ion-text-color-rgb: 11, 25, 87;
+
+    --ion-card-background: #D1E8FF;
+    --ion-item-background: #F8F3EA;
+
+    --ion-toolbar-background: #F8F3EA;
+    --ion-toolbar-color: #0B1957;
+}
