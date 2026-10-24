@@ -15,14 +15,16 @@
       <div class="form-group">
         <label>Email Address</label>
 
-        <ion-input type="email" placeholder="Enter your email">
+        <ion-input type="email" name="email" [(ngModel)]="email" placeholder="Enter your email">
+
         </ion-input>
       </div>
 
       <div class="form-group">
         <label>Password</label>
 
-        <ion-input type="password" placeholder="Enter your password">
+        <ion-input type="password" name="password" [(ngModel)]="password" placeholder="Enter your password">
+
         </ion-input>
       </div>
 
@@ -30,8 +32,15 @@
         <a>Forgot Password?</a>
       </div>
 
-      <ion-button expand="block" routerLink="/dashboard">
-        Sign In
+      @if (errorMessage) {
+      <p class="form-error" role="alert">
+        {{ errorMessage }}
+      </p>
+      }
+      <ion-button expand="block" [disabled]="isLoading" (click)="login()">
+
+        {{ isLoading ? 'Signing In...' : 'Sign In' }}
+
       </ion-button>
 
       <div class="signup-link">

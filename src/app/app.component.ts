@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+
+import { Component, signal } from '@angular/core';
 import {
   Router,
   RouterLink,
-  RouterLinkActive
+  RouterLinkActive,
+  NavigationEnd
 } from '@angular/router';
+
+import { filter } from 'rxjs';
 
 import {
   IonApp,
@@ -44,6 +48,8 @@ import {
 })
 export class AppComponent {
 
+  showMenu = signal(false);
+
   constructor(public router: Router) {
     addIcons({
       walletOutline,
@@ -51,11 +57,28 @@ export class AppComponent {
       addCircleOutline,
       logOutOutline
     });
+
+    // Check menu visibility when app starts
+    this.updateMenuVisibility(this.router.url);
+
+    // Update menu visibility whenever the route changes
+    this.router.events
+      .pipe(
+        filter(
+          (event): event is NavigationEnd =>
+            event instanceof NavigationEnd
+        )
+      )
+      .subscribe((event) => {
+        this.updateMenuVisibility(event.urlAfterRedirects);
+      });
   }
 
-  get showMenu(): boolean {
-    return !['/login', '/signup'].includes(
-      this.router.url.split('?')[0]
+  private updateMenuVisibility(url: string): void {
+    const currentPath = url.split('?')[0].split('#')[0];
+
+    this.showMenu.set(
+      !['/', '/login', '/signup'].includes(currentPath)
     );
   }
 }

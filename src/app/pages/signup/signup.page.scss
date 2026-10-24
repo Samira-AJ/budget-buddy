@@ -46,6 +46,36 @@
     }
 }
 
+.form-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #D1E8FF;
+    color: #0B1957;
+
+    padding: 12px 16px;
+    margin-bottom: 16px;
+
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+
+    border: 1px solid #9ECCFA;
+}
+
+.form-error ion-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.form-error {
+    color: #0B1957;
+    background: #D1E8FF;
+    padding: 12px;
+    border-radius: 10px;
+}
+
 .login-link {
     text-align: center;
     margin-top: 25px;

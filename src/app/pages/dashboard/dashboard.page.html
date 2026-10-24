@@ -10,7 +10,13 @@
 <ion-content>
   <div class="page-container">
 
-    <h1 class="page-heading">Good afternoon!</h1>
+    <h1>
+      @if (firstName) {
+      Welcome back, {{ firstName }}!
+      } @else {
+      Welcome back!
+      }
+    </h1>
     <p class="page-subtitle">
       Here's an overview of your finances.
     </p>

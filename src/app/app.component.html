@@ -1,6 +1,6 @@
 <ion-app>
 
-  @if (showMenu) {
+  @if (showMenu()) {
 
   <ion-menu contentId="main-content" type="overlay">
 
@@ -42,6 +42,17 @@
             </ion-icon>
 
             Add Expense
+
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle autoHide="false">
+          <ion-item routerLink="/notifications" routerLinkActive="selected">
+
+            <ion-icon name="notifications-outline" slot="start">
+            </ion-icon>
+
+            Notifications
 
           </ion-item>
         </ion-menu-toggle>
