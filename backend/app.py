@@ -5,7 +5,9 @@ import secrets
 import hashlib
 import mysql.connector
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, date, timedelta, timezone
+## import for expenses
+from decimal import Decimal, InvalidOperation
 from functools import wraps
 
 from flask import Flask, request, jsonify, g
@@ -240,6 +242,201 @@ def logout():
     response.delete_cookie(COOKIE_NAME, path="/")
     return response
 
+## Code fr expenses
+
+# ==========================================
+# EXPENSE MANAGEMENT
+# ==========================================
+
+EXPENSE_CATEGORIES = {
+    "Food & Dining",
+    "Transportation",
+    "Entertainment",
+    "Education",
+    "Utilities & Bills",
+    "Shopping",
+    "Health",
+    "Other"
+}
+
+
+def format_expense(row):
+    """Convert a database expense into JSON-friendly data."""
+    return {
+        "id": row["id"],
+        "expense_name": row["expense_name"],
+        "amount": float(row["amount"]),
+        "category": row["category"],
+        "expense_date": row["expense_date"].isoformat(),
+        "notes": row["notes"],
+        "created_at": row["created_at"].isoformat()
+    }
+
+
+@app.post("/api/expenses")
+@login_required
+def add_expense():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"message": "Invalid JSON request"}), 400
+
+    expense_name = data.get("expense_name")
+    category = data.get("category")
+    expense_date = data.get("expense_date")
+    notes = data.get("notes", "")
+
+    # Validate expense name
+    if not isinstance(expense_name, str) or not expense_name.strip():
+        return jsonify({"message": "Expense name is required"}), 400
+
+    expense_name = expense_name.strip()
+
+    if len(expense_name) > 100:
+        return jsonify({"message": "Expense name is too long"}), 400
+
+    # Validate amount using Decimal for financial accuracy
+    try:
+        amount = Decimal(str(data.get("amount")))
+    except (InvalidOperation, TypeError, ValueError):
+        return jsonify({"message": "Enter a valid amount"}), 400
+
+    if (
+        not amount.is_finite()
+        or amount <= 0
+        or amount > Decimal("99999999.99")
+        or amount.as_tuple().exponent < -2
+    ):
+        return jsonify({
+            "message": "Amount must be positive with at most two decimal places"
+        }), 400
+
+    # Validate category
+    if category not in EXPENSE_CATEGORIES:
+        return jsonify({"message": "Select a valid category"}), 400
+
+    # Validate date
+    try:
+        parsed_date = date.fromisoformat(expense_date)
+    except (TypeError, ValueError):
+        return jsonify({"message": "Enter a valid expense date"}), 400
+
+    # Validate optional notes
+    if notes is None:
+        notes = ""
+
+    if not isinstance(notes, str) or len(notes) > 500:
+        return jsonify({"message": "Notes cannot exceed 500 characters"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            INSERT INTO expenses
+                (user_id, expense_name, amount, category, expense_date, notes)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            """,
+            (
+                g.current_user["id"],
+                expense_name,
+                str(amount),
+                category,
+                parsed_date,
+                notes.strip()
+            )
+        )
+
+        expense_id = cursor.lastrowid
+        conn.commit()
+
+        cursor.execute(
+            """
+            SELECT id, expense_name, amount, category,
+                   expense_date, notes, created_at
+            FROM expenses
+            WHERE id = %s AND user_id = %s
+            """,
+            (expense_id, g.current_user["id"])
+        )
+
+        saved_expense = cursor.fetchone()
+
+    except mysql.connector.Error:
+        conn.rollback()
+        app.logger.exception("Failed to save expense")
+        return jsonify({"message": "Unable to save expense"}), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+    return jsonify({
+        "message": "Expense saved successfully",
+        "expense": format_expense(saved_expense)
+    }), 201
+
+
+@app.get("/api/expenses")
+@login_required
+def get_expenses():
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT id, expense_name, amount, category,
+                   expense_date, notes, created_at
+            FROM expenses
+            WHERE user_id = %s
+            ORDER BY expense_date DESC, id DESC
+            """,
+            (g.current_user["id"],)
+        )
+
+        rows = cursor.fetchall()
+
+    finally:
+        cursor.close()
+        conn.close()
+
+    return jsonify({
+        "expenses": [format_expense(row) for row in rows]
+    }), 200
+
+
+@app.get("/api/expenses/summary")
+@login_required
+def get_expense_summary():
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT
+                COUNT(*) AS expense_count,
+                COALESCE(SUM(amount), 0) AS total_amount
+            FROM expenses
+            WHERE user_id = %s
+            """,
+            (g.current_user["id"],)
+        )
+
+        summary = cursor.fetchone()
+
+    finally:
+        cursor.close()
+        conn.close()
+
+    return jsonify({
+        "expense_count": summary["expense_count"],
+        "total_amount": float(summary["total_amount"])
+    }), 200
+
+## end of code for expenses
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

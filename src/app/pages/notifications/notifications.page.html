@@ -1,13 +1,123 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>notifications</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Notifications</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">notifications</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="page-container">
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+      <div>
+        <h1>Notifications</h1>
+        <p>Stay updated on your spending and budget activity.</p>
+      </div>
+
+      <ion-badge class="unread-badge" *ngIf="unreadCount > 0">
+        {{ unreadCount }} unread
+      </ion-badge>
+    </div>
+
+    <!-- Notification Filters -->
+    <div class="filter-container">
+      <ion-button
+        *ngFor="let filter of filters"
+        class="filter-button"
+        [class.active]="activeFilter === filter.value"
+        [fill]="activeFilter === filter.value ? 'solid' : 'outline'"
+        (click)="setFilter(filter.value)">
+        {{ filter.label }}
+      </ion-button>
+    </div>
+
+    <!-- Section Heading -->
+    <div class="section-heading">
+      <h2>Recent Notifications</h2>
+
+      <ion-button
+        fill="clear"
+        class="mark-all-button"
+        [disabled]="unreadCount === 0"
+        (click)="markAllAsRead()">
+
+        <ion-icon
+          slot="start"
+          name="checkmark-done-outline">
+        </ion-icon>
+
+        Mark All as Read
+      </ion-button>
+    </div>
+
+    <!-- Notification List -->
+    <div class="notifications-list">
+
+      <div
+        class="notification-card"
+        *ngFor="let notification of filteredNotifications; trackBy: trackById"
+        [class.unread]="!notification.isRead"
+        [class.read]="notification.isRead"
+        (click)="markAsRead(notification)"
+        (keydown.enter)="markAsRead(notification)"
+        (keydown.space)="$event.preventDefault(); markAsRead(notification)"
+        role="button"
+        tabindex="0"
+        [attr.aria-label]="notification.title + ', ' + notification.message + ', ' + (notification.isRead ? 'read' : 'unread')">
+
+        <!-- Icon -->
+        <div
+          class="notification-icon"
+          [ngClass]="notification.type">
+
+          <ion-icon [name]="notification.icon"></ion-icon>
+        </div>
+
+        <!-- Notification Content -->
+        <div class="notification-content">
+
+          <div class="notification-title-row">
+            <h3>{{ notification.title }}</h3>
+
+            <span
+              class="unread-dot"
+              *ngIf="!notification.isRead">
+            </span>
+          </div>
+
+          <p class="notification-message">
+            {{ notification.message }}
+          </p>
+
+          <span class="notification-date">
+            {{ notification.date }}
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- Empty State -->
+      <div
+        class="empty-state"
+        *ngIf="filteredNotifications.length === 0">
+
+        <ion-icon name="notifications-outline"></ion-icon>
+
+        <h3>No notifications found</h3>
+
+        <p>
+          There are no notifications in this category right now.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
 </ion-content>

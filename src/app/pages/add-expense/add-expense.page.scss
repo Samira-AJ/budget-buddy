@@ -1,0 +1,172 @@
+
+:host {
+  --budget-navy: #101e5c;
+  --budget-blue: #d1e6ff;
+  --budget-cream: #f8f4ec;
+}
+
+ion-content {
+  --background: var(--budget-cream);
+}
+
+ion-toolbar {
+  --background: var(--budget-cream);
+  --color: var(--budget-navy);
+}
+
+.page-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+
+  h1 {
+    color: var(--budget-navy);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: var(--budget-navy);
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.expense-card {
+  max-width: 720px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: var(--budget-blue);
+  box-shadow: none;
+}
+
+ion-card-content {
+  padding: 30px !important;
+}
+
+.form-group {
+  margin-bottom: 23px;
+
+  label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--budget-navy);
+
+    span {
+      color: #b3261e;
+    }
+  }
+}
+
+ion-input,
+ion-select,
+ion-textarea {
+  --background: #ffffff;
+  --color: var(--budget-navy);
+  --placeholder-color: #71809b;
+  --border-color: #c3d3e7;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+ion-textarea {
+  --padding-top: 10px;
+}
+
+.date-input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px;
+  border: 1px solid #c3d3e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--budget-navy);
+  font-size: 15px;
+  font-family: inherit;
+  color-scheme: light;
+}
+
+.date-input:focus {
+  outline: 2px solid var(--budget-navy);
+  outline-offset: 1px;
+}
+
+.ai-hint {
+  font-size: 12px;
+  color: #465a80;
+  margin: 9px 0 0;
+}
+
+ion-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.form-actions {
+  margin-top: 30px;
+}
+
+.save-button {
+  --background: var(--budget-navy);
+  --background-hover: #203579;
+  --color: #ffffff;
+  --border-radius: 9px;
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.cancel-button {
+  --background: var(--budget-navy);
+  --background-hover: #203579;
+  --color: #ffffff;
+  --border-radius: 9px;
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+ .page-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.page-heading {
+  max-width: 720px;
+  margin: 0 auto 24px;
+
+  h1 {
+    color: var(--budget-navy);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: var(--budget-navy);
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.expense-card {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: var(--budget-blue);
+  box-shadow: none;
+}

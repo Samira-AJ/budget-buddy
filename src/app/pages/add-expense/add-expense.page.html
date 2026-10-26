@@ -1,13 +1,150 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>add-expense</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Add Expense</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">add-expense</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="page-container">
+
+    <div class="page-heading">
+      <h1>Add New Expense</h1>
+      <p>
+        Keep track of your spending by recording a new expense.
+      </p>
+    </div>
+
+    <ion-card class="expense-card">
+      <ion-card-content>
+
+        <!-- Expense Name -->
+        <div class="form-group">
+          <label for="expense-name">Expense Name <span>*</span></label>
+
+          <ion-input
+            id="expense-name"
+            fill="outline"
+            placeholder="e.g. Groceries, Netflix, Bus Pass"
+            [(ngModel)]="expenseName"
+            name="expenseName"
+            maxlength="100">
+          </ion-input>
+
+          <ion-note color="danger"
+            *ngIf="submitted && !expenseName.trim()">
+            Expense name is required.
+          </ion-note>
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+          <label for="expense-amount">Amount (CAD) <span>*</span></label>
+
+          <ion-input
+            id="expense-amount"
+            type="number"
+            inputmode="decimal"
+            fill="outline"
+            placeholder="0.00"
+            min="0.01"
+            step="0.01"
+            [(ngModel)]="amount"
+            name="amount">
+          </ion-input>
+
+          <ion-note color="danger"
+            *ngIf="submitted && (amount === null || !(amount > 0))">
+            Please enter an amount greater than zero.
+          </ion-note>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label>Category <span>*</span></label>
+
+          <ion-select
+            fill="outline"
+            interface="popover"
+            placeholder="Select a category"
+            [(ngModel)]="category"
+            name="category">
+
+            <ion-select-option
+              *ngFor="let item of categories"
+              [value]="item">
+              {{ item }}
+            </ion-select-option>
+
+          </ion-select>
+
+          <ion-note color="danger"
+            *ngIf="submitted && !category">
+            Please select a category.
+          </ion-note>
+
+          <p class="ai-hint">
+            ✨ AI category suggestions coming soon
+          </p>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+          <label for="expense-date">Date <span>*</span></label>
+
+          <input
+            id="expense-date"
+            class="date-input"
+            type="date"
+            [(ngModel)]="expenseDate"
+            name="expenseDate">
+
+          <ion-note color="danger"
+            *ngIf="submitted && !expenseDate">
+            Please select a date.
+          </ion-note>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group">
+          <label>Notes (Optional)</label>
+
+          <ion-textarea
+            fill="outline"
+            rows="3"
+            maxlength="500"
+            placeholder="Add any additional details..."
+            [(ngModel)]="notes"
+            name="notes">
+          </ion-textarea>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+          
+          <ion-button
+            expand="block"
+            class="save-button"
+            [disabled]="isSaving"
+            (click)="saveExpense()">
+            {{ isSaving ? 'Saving...' : 'Save Expense' }}
+          </ion-button>
+
+
+          <ion-button
+            expand="block"
+            fill="clear"
+            class="cancel-button"
+            (click)="cancel()">
+            Cancel
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
 </ion-content>

@@ -37,6 +37,12 @@ export const routes: Routes = [
         .then(m => m.AddExpensePage)
   },
   {
+    path: 'notifications',
+    loadComponent: () =>
+      import('./pages/notifications/notifications.page')
+        .then(m => m.NotificationsPage)
+  },
+  {
     path: '**',
     redirectTo: 'login'
   }
