@@ -96,24 +96,56 @@
 
     </div>
 
-    <ion-card class="transactions-card">
-      <ion-card-content>
-        <h2>Recent Transactions</h2>
+    
+<!-- Recent Expenses -->
+<ion-card class="transactions-card">
+  <ion-card-content>
 
-        @for (item of transactions; track item.name) {
+    <h2>Recent Expenses</h2>
+
+    @if (isLoadingExpenses) {
+      <p>Loading recent expenses...</p>
+    }
+
+    @else if (expenseError) {
+      <p>{{ expenseError }}</p>
+
+      <ion-button
+        fill="outline"
+        (click)="loadRecentExpenses()">
+        Try Again
+      </ion-button>
+    }
+
+    @else if (recentExpenses.length === 0) {
+      <p>
+        No expenses recorded yet.
+        Add your first expense to get started!
+      </p>
+    }
+
+    @else {
+      @for (expense of recentExpenses; track expense.id) {
+
         <div class="transaction">
+
           <div>
-            <strong>{{ item.name }}</strong>
-            <p>{{ item.category }}</p>
+            <strong>{{ expense.expense_name }}</strong>
+            <p>{{ expense.category }}</p>
           </div>
 
           <strong>
-            -${{ item.amount.toFixed(2) }}
+            -{{ expense.amount | currency:'CAD':'symbol':'1.2-2' }}
           </strong>
+
         </div>
-        }
-      </ion-card-content>
-    </ion-card>
+
+      }
+    }
+
+  </ion-card-content>
+</ion-card>
+
 
   </div>
 </ion-content>

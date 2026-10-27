@@ -4,7 +4,7 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Add Expense</ion-title>
+    <ion-title>  {{ isEditMode ? 'Edit Expense' : 'Add Expense' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -12,9 +12,11 @@
   <div class="page-container">
 
     <div class="page-heading">
-      <h1>Add New Expense</h1>
+      <h1>  {{ isEditMode ? 'Edit Expense' : 'Add New Expense' }}</h1>
       <p>
-        Keep track of your spending by recording a new expense.
+         {{ isEditMode
+    ? 'Update the details of your expense.'
+    : 'Keep track of your spending by recording a new expense.' }}
       </p>
     </div>
 
@@ -130,7 +132,9 @@
             class="save-button"
             [disabled]="isSaving"
             (click)="saveExpense()">
-            {{ isSaving ? 'Saving...' : 'Save Expense' }}
+            {{ isSaving
+      ? 'Saving...'
+      : (isEditMode ? 'Save Changes' : 'Save Expense') }}
           </ion-button>
 
 

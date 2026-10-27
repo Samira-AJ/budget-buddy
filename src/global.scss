@@ -99,3 +99,34 @@ ion-textarea {
         font-size: 24px;
     }
 }
+
+
+/* Wallet expense options dropdown */
+
+ion-popover.expense-popover {
+  --width: 190px;
+  --background: #ffffff;
+  --box-shadow: 0 6px 20px rgba(16, 30, 93, 0.15);
+  --border-radius: 10px;
+}
+
+ion-popover.expense-popover ion-list {
+  padding: 6px;
+  background: white;
+}
+
+ion-popover.expense-popover ion-item {
+  --background: white;
+  --color: #101e5d;
+  --border-radius: 7px;
+  font-size: 14px;
+}
+
+ion-popover.expense-popover ion-item:hover {
+  --background: #e9f2ff;
+}
+
+ion-popover.expense-popover ion-icon {
+  color: #101e5d;
+  font-size: 18px;
+}

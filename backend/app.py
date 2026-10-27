@@ -438,5 +438,160 @@ def get_expense_summary():
 
 ## end of code for expenses
 
+
+# ==========================================
+# DELETE EXPENSE
+# ==========================================
+
+@app.delete("/api/expenses/<int:expense_id>")
+@login_required
+def delete_expense(expense_id):
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            DELETE FROM expenses
+            WHERE id = %s AND user_id = %s
+            """,
+            (expense_id, g.current_user["id"])
+        )
+
+        deleted_count = cursor.rowcount
+        conn.commit()
+
+        if deleted_count == 0:
+            return jsonify({
+                "message": "Expense not found"
+            }), 404
+
+        return jsonify({
+            "message": "Expense deleted successfully"
+        }), 200
+
+    except mysql.connector.Error:
+        conn.rollback()
+        app.logger.exception("Failed to delete expense")
+        return jsonify({
+            "message": "Unable to delete expense"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+# ==========================================
+# UPDATE EXPENSE
+# ==========================================
+
+@app.put("/api/expenses/<int:expense_id>")
+@login_required
+def update_expense(expense_id):
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"message": "Invalid JSON request"}), 400
+
+    expense_name = data.get("expense_name")
+    category = data.get("category")
+    expense_date = data.get("expense_date")
+    notes = data.get("notes", "")
+
+    if not isinstance(expense_name, str) or not expense_name.strip():
+        return jsonify({"message": "Expense name is required"}), 400
+
+    expense_name = expense_name.strip()
+
+    if len(expense_name) > 100:
+        return jsonify({"message": "Expense name is too long"}), 400
+
+    try:
+        amount = Decimal(str(data.get("amount")))
+    except (InvalidOperation, TypeError, ValueError):
+        return jsonify({"message": "Enter a valid amount"}), 400
+
+    if (
+        not amount.is_finite()
+        or amount <= 0
+        or amount > Decimal("99999999.99")
+        or amount.as_tuple().exponent < -2
+    ):
+        return jsonify({
+            "message": "Enter a positive amount with at most two decimal places"
+        }), 400
+
+    if category not in EXPENSE_CATEGORIES:
+        return jsonify({"message": "Select a valid category"}), 400
+
+    try:
+        parsed_date = date.fromisoformat(expense_date)
+    except (TypeError, ValueError):
+        return jsonify({"message": "Enter a valid expense date"}), 400
+
+    if notes is None:
+        notes = ""
+
+    if not isinstance(notes, str) or len(notes) > 500:
+        return jsonify({"message": "Notes cannot exceed 500 characters"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            UPDATE expenses
+            SET expense_name = %s,
+                amount = %s,
+                category = %s,
+                expense_date = %s,
+                notes = %s
+            WHERE id = %s AND user_id = %s
+            """,
+            (
+                expense_name,
+                str(amount),
+                category,
+                parsed_date,
+                notes.strip(),
+                expense_id,
+                g.current_user["id"]
+            )
+        )
+
+        if cursor.rowcount == 0:
+            cursor.execute(
+                """
+                SELECT id FROM expenses
+                WHERE id = %s AND user_id = %s
+                """,
+                (expense_id, g.current_user["id"])
+            )
+
+            if cursor.fetchone() is None:
+                return jsonify({"message": "Expense not found"}), 404
+
+        conn.commit()
+
+        return jsonify({
+            "message": "Expense updated successfully"
+        }), 200
+
+    except mysql.connector.Error:
+        conn.rollback()
+        app.logger.exception("Failed to update expense")
+
+        return jsonify({
+            "message": "Unable to update expense"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

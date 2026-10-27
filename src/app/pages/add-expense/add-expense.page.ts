@@ -60,6 +60,8 @@ export class AddExpensePage {
 
   submitted = false;
   isSaving = false;
+  isEditMode = false;
+editingExpenseId: number | null = null;
 
   categories = [
     'Food & Dining',
@@ -79,7 +81,25 @@ export class AddExpensePage {
     private changeDetectorRef: ChangeDetectorRef,
     private ngZone: NgZone
     
-  ) {}
+  ) {
+    this.loadEditExpense();
+  }
+
+  
+loadEditExpense() {
+  const expense = history.state?.expenseToEdit;
+
+  if (expense && expense.id) {
+    this.isEditMode = true;
+    this.editingExpenseId = expense.id;
+
+    this.expenseName = expense.expense_name;
+    this.amount = Number(expense.amount);
+    this.category = expense.category;
+    this.expenseDate = expense.expense_date;
+    this.notes = expense.notes || '';
+  }
+}
 
   getTodayDate(): string {
     const today = new Date();
@@ -107,78 +127,93 @@ export class AddExpensePage {
     );
   }
 
-  async saveExpense() {
-    if (this.isSaving) {
-      return;
-    }
+  
+async saveExpense() {
+  if (this.isSaving) {
+    return;
+  }
 
-    this.submitted = true;
+  this.submitted = true;
 
-    if (!this.isFormValid) {
-      await this.showToast(
-        'Please complete all required fields correctly. Use at most two decimal places.',
-        'danger'
+  if (!this.isFormValid) {
+    await this.showToast(
+      'Please complete all required fields correctly.',
+      'danger'
+    );
+    return;
+  }
+
+  const expenseData = {
+    expense_name: this.expenseName.trim(),
+    amount: Number(this.amount),
+    category: this.category,
+    expense_date: this.expenseDate,
+    notes: this.notes.trim()
+  };
+
+  this.isSaving = true;
+  this.changeDetectorRef.detectChanges();
+
+  try {
+    if (this.isEditMode && this.editingExpenseId !== null) {
+
+      // UPDATE existing expense
+      await firstValueFrom(
+        this.http.put(
+          `${this.apiUrl}/${this.editingExpenseId}`,
+          expenseData,
+          { withCredentials: true }
+        )
       );
-      return;
-    }
 
-    const expenseData = {
-      expense_name: this.expenseName.trim(),
-      amount: Number(this.amount),
-      category: this.category,
-      expense_date: this.expenseDate,
-      notes: this.notes.trim()
-    };
+      await this.showToast(
+        'Expense updated successfully!',
+        'success'
+      );
 
-    this.isSaving = true;
+      this.ngZone.run(() => {
+        this.router.navigate(['/wallet']);
+      });
 
-    try {
-      const response = await firstValueFrom(
-        this.http.post<{ message: string }>(
+    } else {
+
+      // CREATE new expense
+      await firstValueFrom(
+        this.http.post(
           this.apiUrl,
           expenseData,
           { withCredentials: true }
         )
       );
 
-      console.log('Expense saved:', response);
-
       await this.showToast(
         'Expense saved successfully!',
         'success'
       );
 
-      this.resetForm();
+      this.ngZone.run(() => {
+        this.resetForm();
+        this.changeDetectorRef.detectChanges();
+      });
+    }
 
-    } catch (error) {
-      console.error('Error saving expense:', error);
+  } catch (error: any) {
+    console.error('Error saving expense:', error);
 
-      const httpError = error as HttpErrorResponse;
+    await this.showToast(
+      error.error?.message ||
+      'Unable to save expense. Please try again.',
+      'danger'
+    );
 
-      if (httpError.status === 401) {
-        await this.showToast(
-          'Your session has expired. Please log in again.',
-          'danger'
-        );
-      } else {
-        await this.showToast(
-          httpError.error?.message ||
-          'Unable to save expense. Please try again.',
-          'danger'
-        );
-      }
-
-    } 
-    
-  
-  finally {
+  } finally {
     this.ngZone.run(() => {
       this.isSaving = false;
       this.changeDetectorRef.detectChanges();
     });
+  }
 }
 
-  }
 
   resetForm() {
     this.expenseName = '';
@@ -204,6 +239,8 @@ export class AddExpensePage {
   }
 
   cancel() {
-    this.router.navigate(['/dashboard']);
-  }
+  this.router.navigate([
+    this.isEditMode ? '/wallet' : '/dashboard'
+  ]);
+}
 }
