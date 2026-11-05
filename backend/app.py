@@ -593,5 +593,149 @@ def update_expense(expense_id):
         conn.close()
 
 
+# ==========================================
+# MONTHLY BUDGET MANAGEMENT
+# ==========================================
+
+def parse_budget_month(value):
+    """Validate YYYY-MM and return the first day of that month."""
+    if not isinstance(value, str):
+        return None
+
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", value):
+        return None
+
+    try:
+        return date.fromisoformat(value + "-01")
+    except ValueError:
+        return None
+
+
+@app.get("/api/budgets/monthly")
+@login_required
+def get_monthly_budget():
+    month = request.args.get("month")
+    budget_month = parse_budget_month(month)
+
+    if budget_month is None:
+        return jsonify({
+            "message": "Month must be in YYYY-MM format"
+        }), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT id, budget_month, budget_amount
+            FROM monthly_budgets
+            WHERE user_id = %s AND budget_month = %s
+            """,
+            (g.current_user["id"], budget_month)
+        )
+
+        budget = cursor.fetchone()
+
+        if budget is None:
+            return jsonify({
+                "budget": None
+            }), 200
+
+        return jsonify({
+            "budget": {
+                "id": budget["id"],
+                "budget_month": budget["budget_month"].strftime("%Y-%m"),
+                "budget_amount": float(budget["budget_amount"])
+            }
+        }), 200
+
+    except mysql.connector.Error:
+        app.logger.exception("Failed to retrieve monthly budget")
+        return jsonify({
+            "message": "Unable to retrieve monthly budget"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+@app.put("/api/budgets/monthly")
+@login_required
+def save_monthly_budget():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "message": "Invalid JSON request"
+        }), 400
+
+    budget_month = parse_budget_month(data.get("month"))
+
+    if budget_month is None:
+        return jsonify({
+            "message": "Month must be in YYYY-MM format"
+        }), 400
+
+    try:
+        amount = Decimal(str(data.get("budget_amount")))
+    except (InvalidOperation, TypeError, ValueError):
+        return jsonify({
+            "message": "Enter a valid budget amount"
+        }), 400
+
+    if (
+        not amount.is_finite()
+        or amount <= 0
+        or amount > Decimal("99999999.99")
+        or amount.as_tuple().exponent < -2
+    ):
+        return jsonify({
+            "message": "Budget must be positive and have at most two decimal places"
+        }), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            INSERT INTO monthly_budgets
+                (user_id, budget_month, budget_amount)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+                budget_amount = VALUES(budget_amount)
+            """,
+            (
+                g.current_user["id"],
+                budget_month,
+                str(amount)
+            )
+        )
+
+        conn.commit()
+
+        return jsonify({
+            "message": "Monthly budget saved successfully",
+            "budget": {
+                "budget_month": budget_month.strftime("%Y-%m"),
+                "budget_amount": float(amount)
+            }
+        }), 200
+
+    except mysql.connector.Error:
+        conn.rollback()
+        app.logger.exception("Failed to save monthly budget")
+
+        return jsonify({
+            "message": "Unable to save monthly budget"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

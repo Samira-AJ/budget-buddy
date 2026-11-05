@@ -130,3 +130,17 @@ ion-popover.expense-popover ion-icon {
   color: #101e5d;
   font-size: 18px;
 }
+
+
+ion-modal.budget-modal {
+  --width: 420px;
+  --height: 340px;
+  --border-radius: 16px;
+  --box-shadow: 0 8px 28px rgba(16, 30, 93, 0.2);
+}
+
+@media (max-width: 480px) {
+  ion-modal.budget-modal {
+    --width: 95%;
+  }
+}

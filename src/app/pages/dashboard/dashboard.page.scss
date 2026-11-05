@@ -132,3 +132,107 @@ ion-card {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Monthly budget action button */
+
+.budget-action-btn {
+  --background: #101e5d;
+  --color: #ffffff;
+  --border-radius: 8px;
+  --box-shadow: none;
+
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Budget modal content */
+
+.budget-modal-content {
+  padding: 28px;
+  background: #f8f4ec;
+  color: #101e5d;
+  height: 100%;
+}
+
+.budget-modal-content h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.budget-modal-content p {
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: #52638a;
+}
+
+.budget-modal-content ion-input {
+  --background: #ffffff;
+  --color: #101e5d;
+  --padding-start: 14px;
+  --padding-end: 14px;
+
+  margin-bottom: 24px;
+}
+
+.budget-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+
+/* =========================================
+   DYNAMIC SPENDING OVERVIEW
+========================================= */
+
+.spending-row {
+  margin-top: 20px;
+  margin-bottom: 18px;
+}
+
+.spending-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+
+  color: #101e5d;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.spending-label span:last-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar-track {
+  width: 100%;
+  height: 14px;
+  background: #f8f4ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #101e5d;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.spending-percentage {
+  display: block;
+  margin-top: 6px;
+  color: #52638a;
+  font-size: 12px;
+}
+
+.empty-spending {
+  margin-top: 20px;
+  color: #52638a;
+  font-size: 14px;
+}
