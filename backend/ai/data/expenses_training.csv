@@ -1,0 +1,92 @@
+
+expense_name,category
+Walmart groceries,Groceries
+Weekly grocery shopping,Groceries
+Milk and eggs,Groceries
+Fresh fruits and vegetables,Groceries
+Costco grocery run,Groceries
+Supermarket shopping,Groceries
+Bread and butter,Groceries
+No Frills groceries,Groceries
+Meat and vegetables,Groceries
+Buying household groceries,Groceries
+McDonalds lunch,Food & Dining
+Starbucks coffee,Food & Dining
+Pizza dinner,Food & Dining
+Restaurant meal,Food & Dining
+Takeout food,Food & Dining
+Sushi dinner,Food & Dining
+Tim Hortons breakfast,Food & Dining
+Burger and fries,Food & Dining
+Cafe lunch,Food & Dining
+Dinner at a restaurant,Food & Dining
+Monthly bus pass,Transportation
+Uber ride,Transportation
+Taxi fare,Transportation
+Gas station fuel,Transportation
+Parking fee,Transportation
+Train ticket,Transportation
+Car maintenance,Transportation
+Public transit fare,Transportation
+SkyTrain fare,Transportation
+Car insurance,Transportation
+Netflix subscription,Entertainment
+Spotify premium,Entertainment
+Movie theater ticket,Entertainment
+Video game purchase,Entertainment
+Concert ticket,Entertainment
+Disney Plus subscription,Entertainment
+Bowling night,Entertainment
+Streaming service,Entertainment
+Cinema tickets,Entertainment
+Gaming subscription,Entertainment
+University tuition,Education
+College textbook,Education
+School supplies,Education
+Online course,Education
+Student registration fee,Education
+Programming textbook,Education
+Exam registration,Education
+Educational workshop,Education
+Course materials,Education
+University application fee,Education
+Electricity bill,Utilities & Bills
+Internet bill,Utilities & Bills
+Monthly rent,Utilities & Bills
+Phone bill,Utilities & Bills
+Water bill,Utilities & Bills
+Heating bill,Utilities & Bills
+Home insurance,Utilities & Bills
+Utility payment,Utilities & Bills
+Mobile data plan,Utilities & Bills
+Hydro bill,Utilities & Bills
+New shoes,Shopping
+Clothing purchase,Shopping
+Amazon order,Shopping
+Laptop purchase,Shopping
+Winter jacket,Shopping
+Electronics store,Shopping
+New backpack,Shopping
+Furniture purchase,Shopping
+Shopping for clothes,Shopping
+New headphones,Shopping
+Pharmacy purchase,Health
+Doctor appointment,Health
+Dental cleaning,Health
+Prescription medication,Health
+Eye examination,Health
+Medical consultation,Health
+Health insurance,Health
+Physiotherapy session,Health
+Dental appointment,Health
+Prescription refill,Health
+Charity donation,Other
+Birthday gift,Other
+Bank service fee,Other
+Miscellaneous expense,Other
+Passport renewal,Other
+Personal donation,Other
+Administrative fee,Other
+Unexpected expense,Other
+Government document fee,Other
+General service charge,Other

@@ -1,4 +1,3 @@
-
 :host {
   --budget-navy: #101e5c;
   --budget-blue: #d1e6ff;
@@ -137,7 +136,7 @@ ion-note {
   text-transform: none;
 }
 
- .page-container {
+.page-container {
   max-width: 1140px;
   margin: 0 auto;
   padding: 32px 20px 60px;
@@ -169,4 +168,49 @@ ion-note {
   border-radius: 18px;
   background: var(--budget-blue);
   box-shadow: none;
+}
+
+
+.ai-suggestion-container {
+  margin-top: 12px;
+}
+
+.ai-suggestion {
+  background: rgba(209, 232, 255, 0.55);
+  border: 1px solid #9ECCFA;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 8px;
+}
+
+.ai-suggestion-title {
+  color: #0B1957;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.ai-suggestion-description {
+  color: #0B1957;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+
+.ai-suggestion ion-button.ai-use-button {
+  --background: #0B1957;
+  --background-hover: #162B75;
+  --background-activated: #0B1957;
+
+  --color: #F8F3EA;
+  --color-hover: #F8F3EA;
+  --color-activated: #F8F3EA;
+
+  --border-radius: 8px;
+  --box-shadow: none;
+
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
 }

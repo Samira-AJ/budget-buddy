@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  ChangeDetectorRef
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -40,7 +43,8 @@ export class SignupPage {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) { }
 
 
@@ -73,7 +77,9 @@ export class SignupPage {
       return;
     }
 
+
     this.isLoading = true;
+    this.errorMessage = '';
 
     this.authService.register({
       first_name: this.firstName.trim(),
@@ -81,16 +87,43 @@ export class SignupPage {
       email: this.email.trim(),
       password: this.password,
       confirm_password: this.confirmPassword
-    }).subscribe({
-      next: () => {
-        this.isLoading = false;
-        this.router.navigate(['/login']);
-      },
-      error: (error) => {
-        this.isLoading = false;
-        this.errorMessage =
-          error.error?.message || 'Registration failed.';
-      }
-    });
+    })
+      .pipe(
+        timeout(15000),
+        finalize(() => {
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/login']);
+        },
+
+        error: (error) => {
+          if (error.status === 409) {
+            this.errorMessage =
+              'Email is already registered. Please sign in.';
+          }
+          else if (error.name === 'TimeoutError') {
+            this.errorMessage =
+              'Registration is taking too long. Please try again.';
+          }
+          else if (error.status === 400) {
+            this.errorMessage =
+              error.error?.message ||
+              'Please check your registration information.';
+          }
+          else {
+            this.errorMessage =
+              error.error?.message ||
+              'Unable to create account. Please try again.';
+          }
+
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        }
+      });
+
   }
 }

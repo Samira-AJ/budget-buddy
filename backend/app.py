@@ -15,8 +15,50 @@ from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from db import get_db_connection
+from ai.predict import predict_expense_category
 
 app = Flask(__name__)
+
+
+
+@app.route("/api/predict-category", methods=["POST"])
+def predict_category():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "message": "A valid JSON object is required."
+        }), 400
+
+    expense_name = data.get("expense_name")
+
+    try:
+        prediction = predict_expense_category(
+            expense_name
+        )
+
+        return jsonify({
+            "success": True,
+            "category": prediction["category"],
+            "confidence": prediction["confidence"]
+        }), 200
+
+    except ValueError as error:
+        return jsonify({
+            "success": False,
+            "message": str(error)
+        }), 400
+
+    except Exception:
+        app.logger.exception(
+            "AI expense category prediction failed"
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Unable to predict expense category."
+        }), 500
 
 CORS(
     app,

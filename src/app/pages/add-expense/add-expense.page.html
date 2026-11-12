@@ -1,10 +1,9 @@
-
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>  {{ isEditMode ? 'Edit Expense' : 'Add Expense' }}</ion-title>
+    <ion-title> {{ isEditMode ? 'Edit Expense' : 'Add Expense' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -12,11 +11,11 @@
   <div class="page-container">
 
     <div class="page-heading">
-      <h1>  {{ isEditMode ? 'Edit Expense' : 'Add New Expense' }}</h1>
+      <h1> {{ isEditMode ? 'Edit Expense' : 'Add New Expense' }}</h1>
       <p>
-         {{ isEditMode
-    ? 'Update the details of your expense.'
-    : 'Keep track of your spending by recording a new expense.' }}
+        {{ isEditMode
+        ? 'Update the details of your expense.'
+        : 'Keep track of your spending by recording a new expense.' }}
       </p>
     </div>
 
@@ -27,17 +26,13 @@
         <div class="form-group">
           <label for="expense-name">Expense Name <span>*</span></label>
 
-          <ion-input
-            id="expense-name"
-            fill="outline"
-            placeholder="e.g. Groceries, Netflix, Bus Pass"
-            [(ngModel)]="expenseName"
-            name="expenseName"
-            maxlength="100">
+
+          <ion-input id="expense-name" fill="outline" placeholder="e.g. Groceries, Netflix, Bus Pass"
+            [(ngModel)]="expenseName" (ngModelChange)="onExpenseNameChange($event)" name="expenseName" maxlength="100">
           </ion-input>
 
-          <ion-note color="danger"
-            *ngIf="submitted && !expenseName.trim()">
+
+          <ion-note color="danger" *ngIf="submitted && !expenseName.trim()">
             Expense name is required.
           </ion-note>
         </div>
@@ -46,20 +41,11 @@
         <div class="form-group">
           <label for="expense-amount">Amount (CAD) <span>*</span></label>
 
-          <ion-input
-            id="expense-amount"
-            type="number"
-            inputmode="decimal"
-            fill="outline"
-            placeholder="0.00"
-            min="0.01"
-            step="0.01"
-            [(ngModel)]="amount"
-            name="amount">
+          <ion-input id="expense-amount" type="number" inputmode="decimal" fill="outline" placeholder="0.00" min="0.01"
+            step="0.01" [(ngModel)]="amount" name="amount">
           </ion-input>
 
-          <ion-note color="danger"
-            *ngIf="submitted && (amount === null || !(amount > 0))">
+          <ion-note color="danger" *ngIf="submitted && (amount === null || !(amount > 0))">
             Please enter an amount greater than zero.
           </ion-note>
         </div>
@@ -68,44 +54,72 @@
         <div class="form-group">
           <label>Category <span>*</span></label>
 
-          <ion-select
-            fill="outline"
-            interface="popover"
-            placeholder="Select a category"
-            [(ngModel)]="category"
+          <ion-select fill="outline" interface="popover" placeholder="Select a category" [(ngModel)]="category"
             name="category">
 
-            <ion-select-option
-              *ngFor="let item of categories"
-              [value]="item">
+            <ion-select-option *ngFor="let item of categories" [value]="item">
               {{ item }}
             </ion-select-option>
 
           </ion-select>
 
-          <ion-note color="danger"
-            *ngIf="submitted && !category">
+          <ion-note color="danger" *ngIf="submitted && !category">
             Please select a category.
           </ion-note>
 
-          <p class="ai-hint">
-            ✨ AI category suggestions coming soon
-          </p>
+
+          <div class="ai-suggestion-container">
+
+            <!-- Loading prediction -->
+            <p class="ai-hint" *ngIf="isPredicting">
+              ✨ Analyzing expense...
+            </p>
+
+            <!-- AI prediction -->
+            <div class="ai-suggestion" *ngIf="aiSuggestedCategory && !isPredicting">
+
+              <p class="ai-suggestion-title">
+                ✨ AI Suggested Category:
+                <strong>{{ aiSuggestedCategory }}</strong>
+              </p>
+
+              <p class="ai-suggestion-description">
+                Based on your expense name.
+                You can accept this suggestion or choose
+                a different category.
+              </p>
+
+              <ion-button class="ai-use-button" size="small" fill="solid" type="button" (click)="useAiSuggestion()">
+                Use Suggestion
+              </ion-button>
+
+            </div>
+
+            <!-- Prediction error -->
+            <p class="ai-hint" *ngIf="aiError && !isPredicting">
+              {{ aiError }}
+            </p>
+
+            <!-- Default hint -->
+            <p class="ai-hint" *ngIf="
+      !aiSuggestedCategory &&
+      !isPredicting &&
+      !aiError
+    ">
+              ✨ Enter an expense name for an AI category suggestion.
+            </p>
+
+          </div>
+
         </div>
 
         <!-- Date -->
         <div class="form-group">
           <label for="expense-date">Date <span>*</span></label>
 
-          <input
-            id="expense-date"
-            class="date-input"
-            type="date"
-            [(ngModel)]="expenseDate"
-            name="expenseDate">
+          <input id="expense-date" class="date-input" type="date" [(ngModel)]="expenseDate" name="expenseDate">
 
-          <ion-note color="danger"
-            *ngIf="submitted && !expenseDate">
+          <ion-note color="danger" *ngIf="submitted && !expenseDate">
             Please select a date.
           </ion-note>
         </div>
@@ -114,35 +128,22 @@
         <div class="form-group">
           <label>Notes (Optional)</label>
 
-          <ion-textarea
-            fill="outline"
-            rows="3"
-            maxlength="500"
-            placeholder="Add any additional details..."
-            [(ngModel)]="notes"
-            name="notes">
+          <ion-textarea fill="outline" rows="3" maxlength="500" placeholder="Add any additional details..."
+            [(ngModel)]="notes" name="notes">
           </ion-textarea>
         </div>
 
         <!-- Buttons -->
         <div class="form-actions">
-          
-          <ion-button
-            expand="block"
-            class="save-button"
-            [disabled]="isSaving"
-            (click)="saveExpense()">
+
+          <ion-button expand="block" class="save-button" [disabled]="isSaving" (click)="saveExpense()">
             {{ isSaving
-      ? 'Saving...'
-      : (isEditMode ? 'Save Changes' : 'Save Expense') }}
+            ? 'Saving...'
+            : (isEditMode ? 'Save Changes' : 'Save Expense') }}
           </ion-button>
 
 
-          <ion-button
-            expand="block"
-            fill="clear"
-            class="cancel-button"
-            (click)="cancel()">
+          <ion-button expand="block" fill="clear" class="cancel-button" (click)="cancel()">
             Cancel
           </ion-button>
         </div>
