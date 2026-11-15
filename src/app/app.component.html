@@ -1,3 +1,4 @@
+
 <ion-app>
 
   @if (showMenu()) {
@@ -13,6 +14,7 @@
 
       <ion-list lines="none">
 
+        <!-- Dashboard -->
         <ion-menu-toggle autoHide="false">
           <ion-item routerLink="/dashboard" routerLinkActive="selected">
 
@@ -24,6 +26,7 @@
           </ion-item>
         </ion-menu-toggle>
 
+        <!-- Wallet -->
         <ion-menu-toggle autoHide="false">
           <ion-item routerLink="/wallet" routerLinkActive="selected">
 
@@ -35,6 +38,7 @@
           </ion-item>
         </ion-menu-toggle>
 
+        <!-- Add Expense -->
         <ion-menu-toggle autoHide="false">
           <ion-item routerLink="/add-expense" routerLinkActive="selected">
 
@@ -46,6 +50,19 @@
           </ion-item>
         </ion-menu-toggle>
 
+        <!-- NEW: Budget Forecast -->
+        <ion-menu-toggle autoHide="false">
+          <ion-item routerLink="/budget-forecast" routerLinkActive="selected">
+
+            <ion-icon name="trending-up-outline" slot="start">
+            </ion-icon>
+
+            Budget Forecast
+
+          </ion-item>
+        </ion-menu-toggle>
+
+        <!-- Notifications -->
         <ion-menu-toggle autoHide="false">
           <ion-item routerLink="/notifications" routerLinkActive="selected">
 
@@ -57,6 +74,7 @@
           </ion-item>
         </ion-menu-toggle>
 
+        <!-- Log Out -->
         <ion-menu-toggle autoHide="false">
           <ion-item routerLink="/login">
 

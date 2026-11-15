@@ -16,6 +16,7 @@ import {
   IonList,
   IonItem,
   IonIcon,
+  
   IonMenuToggle,
   IonRouterOutlet
 } from '@ionic/angular';
@@ -25,6 +26,8 @@ import {
   walletOutline,
   gridOutline,
   addCircleOutline,
+  trendingUpOutline,
+  notificationsOutline,
   logOutOutline
 } from 'ionicons/icons';
 
@@ -40,6 +43,7 @@ import {
     IonList,
     IonItem,
     IonIcon,
+     
     IonMenuToggle,
     IonRouterOutlet,
     RouterLink,
@@ -55,6 +59,8 @@ export class AppComponent {
       walletOutline,
       gridOutline,
       addCircleOutline,
+      trendingUpOutline,
+      notificationsOutline,
       logOutOutline
     });
 

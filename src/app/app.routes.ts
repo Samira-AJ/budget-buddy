@@ -37,6 +37,12 @@ export const routes: Routes = [
         .then(m => m.AddExpensePage)
   },
   {
+  path: 'budget-forecast',
+    loadComponent: () =>
+      import('./pages/budget-forecast/budget-forecast.page')
+        .then(m => m.BudgetForecastPage)
+  },
+  {
     path: 'notifications',
     loadComponent: () =>
       import('./pages/notifications/notifications.page')
