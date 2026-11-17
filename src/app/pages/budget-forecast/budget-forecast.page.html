@@ -1,0 +1,668 @@
+
+<ion-header>
+
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Budget Forecast</ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content>
+
+  <div class="forecast-container">
+
+    <!-- PAGE INTRODUCTION -->
+
+    <div class="page-heading">
+
+      <div>
+
+        <h1>Your Financial Outlook</h1>
+
+        <p class="page-subtitle">
+          Understand your spending patterns and
+          prepare for upcoming expenses.
+        </p>
+
+      </div>
+
+      <div class="ai-label">
+
+        <ion-icon name="sparkles-outline"></ion-icon>
+
+        AI-Powered Forecast
+
+      </div>
+
+    </div>
+
+
+    <!-- LOADING STATE -->
+
+    @if (isLoading) {
+
+      <div class="state-card">
+
+        <ion-spinner name="crescent"></ion-spinner>
+
+        <h2>Analyzing your spending</h2>
+
+        <p>
+          We're reviewing your historical expenses
+          to generate your personalized forecast.
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ERROR STATE -->
+
+    @else if (errorMessage) {
+
+      <div class="state-card">
+
+        <ion-icon
+          name="alert-circle-outline">
+        </ion-icon>
+
+        <h2>Unable to load forecast</h2>
+
+        <p>{{ errorMessage }}</p>
+
+        <ion-button (click)="loadForecast()">
+
+          <ion-icon
+            name="refresh-outline"
+            slot="start">
+          </ion-icon>
+
+          Try Again
+
+        </ion-button>
+
+      </div>
+
+    }
+
+
+    <!-- INSUFFICIENT DATA STATE -->
+
+    @else if (insufficientData) {
+
+      <div class="state-card">
+
+        <ion-icon
+          name="analytics-outline">
+        </ion-icon>
+
+        <h2>Your forecast is not ready yet</h2>
+
+        <p>{{ insufficientMessage }}</p>
+
+        <p>
+          Continue recording your expenses to
+          unlock personalized spending forecasts.
+        </p>
+
+        <ion-button routerLink="/add-expense">
+
+          Add an Expense
+
+        </ion-button>
+
+      </div>
+
+    }
+
+
+    <!-- SUCCESSFUL FORECAST -->
+
+    @else if (forecast; as data) {
+
+      <!-- FORECAST PERIOD -->
+
+      <div class="forecast-period-row">
+
+        <div class="forecast-period">
+
+          <ion-icon
+            name="calendar-outline">
+          </ion-icon>
+
+          Forecast for
+          {{ formatMonth(data.forecast_month) }}
+
+        </div>
+
+        <ion-button
+          fill="clear"
+          size="small"
+          (click)="loadForecast()">
+
+          <ion-icon
+            name="refresh-outline"
+            slot="start">
+          </ion-icon>
+
+          Refresh
+
+        </ion-button>
+
+      </div>
+
+
+      <!-- FORECAST METHOD -->
+
+      <div class="model-information">
+
+        <div class="model-icon">
+
+          <ion-icon
+            name="analytics-outline">
+          </ion-icon>
+
+        </div>
+
+        <div class="model-details">
+
+          <strong>{{ data.method_label }}</strong>
+
+          <p>{{ historyDescription }}</p>
+
+        </div>
+
+        <span class="model-status">
+
+          @if (data.method === 'linear_regression') {
+
+            ML Forecast
+
+          } @else {
+
+            Preliminary Estimate
+
+          }
+
+        </span>
+
+      </div>
+
+
+      <!-- LIMITED HISTORY NOTICE -->
+
+      @if (data.history_count < 3) {
+
+        <div class="forecast-notice">
+
+          <ion-icon
+            name="information-circle-outline">
+          </ion-icon>
+
+          <p>
+            Your forecast currently uses a historical
+            average because there is limited expense
+            history. Linear Regression becomes available
+            after three completed months of recorded history.
+          </p>
+
+        </div>
+
+      }
+
+
+      <!-- SUMMARY CARDS -->
+
+      <div class="forecast-summary-grid">
+
+        <!-- PREDICTED EXPENSES -->
+
+        <ion-card class="prediction-card">
+
+          <ion-card-content>
+
+            <p>Predicted Monthly Expenses</p>
+
+            <h2>
+
+              {{ data.predicted_expenses |
+                currency:'CAD':'symbol':'1.2-2' }}
+
+            </h2>
+
+            <div class="trend-text">
+
+              <ion-icon
+                [name]="
+                  (data.spending_change ?? 0) < 0
+                    ? 'trending-down-outline'
+                    : 'trending-up-outline'
+                ">
+              </ion-icon>
+
+              {{ spendingChangeText }}
+
+            </div>
+
+          </ion-card-content>
+
+        </ion-card>
+
+
+        <!-- MONTHLY BUDGET -->
+
+        <ion-card class="summary-card">
+
+          <ion-card-content>
+
+            <p>{{ budgetLabel }}</p>
+
+            @if (data.monthly_budget !== null) {
+
+              <h2>
+
+                {{ data.monthly_budget |
+                  currency:'CAD':'symbol':'1.2-2' }}
+
+              </h2>
+
+              <small>{{ budgetDescription }}</small>
+
+            } @else {
+
+              <h2>Not Set</h2>
+
+              <small>
+                Set a budget from your dashboard.
+              </small>
+
+            }
+
+          </ion-card-content>
+
+        </ion-card>
+
+
+        <!-- PROJECTED REMAINING -->
+
+        <ion-card
+          class="summary-card"
+          [class.over-budget-card]="
+            (data.projected_remaining ?? 0) < 0
+          ">
+
+          <ion-card-content>
+
+            <p>Projected Remaining</p>
+
+            @if (data.projected_remaining !== null) {
+
+              <h2>
+
+                {{ data.projected_remaining |
+                  currency:'CAD':'symbol':'1.2-2' }}
+
+              </h2>
+
+              @if (data.budget_usage !== null) {
+
+                <small>
+
+                  {{ data.budget_usage |
+                    number:'1.0-1' }}%
+                  of budget projected to be used
+
+                </small>
+
+              }
+
+            } @else {
+
+              <h2>—</h2>
+
+              <small>
+                A monthly budget is required.
+              </small>
+
+            }
+
+          </ion-card-content>
+
+        </ion-card>
+
+      </div>
+
+
+      <!-- BUDGET OVERRUN WARNING -->
+
+      @if ((data.projected_remaining ?? 0) < 0) {
+
+        <div class="forecast-notice warning-notice">
+
+          <ion-icon
+            name="alert-circle-outline">
+          </ion-icon>
+
+          <p>
+            Your projected spending exceeds your
+            reference monthly budget. Review your
+            upcoming expenses and spending plan.
+          </p>
+
+        </div>
+
+      }
+
+
+      <!-- SPENDING FORECAST CHART -->
+
+      <ion-card class="chart-card">
+
+        <ion-card-content>
+
+          <div class="section-heading">
+
+            <h2>Spending Forecast</h2>
+
+            <p>
+              Historical spending and predicted
+              future expenses
+            </p>
+
+          </div>
+
+          <div class="line-chart-container">
+
+            <canvas
+              id="spendingForecastChart">
+            </canvas>
+
+          </div>
+
+          <p class="chart-note">
+
+            The dashed blue line represents
+            estimated future expenses.
+
+            @if (data.monthly_budget !== null) {
+
+              The orange line shows the reference
+              budget, not a confirmed budget for
+              every future month.
+
+            }
+
+          </p>
+
+        </ion-card-content>
+
+      </ion-card>
+
+
+      <!-- CATEGORY CHARTS -->
+
+      <div class="category-grid">
+
+        <!-- DOUGHNUT CHART -->
+
+        <ion-card class="chart-card">
+
+          <ion-card-content>
+
+            <div class="section-heading">
+
+              <h2>Spending by Category</h2>
+
+              <p>
+
+                Projected expenses for
+                {{ formatMonth(data.forecast_month) }}
+
+              </p>
+
+            </div>
+
+            @if (data.predicted_expenses > 0) {
+
+              <div class="donut-wrapper">
+
+                <div class="donut-chart-container">
+
+                  <canvas
+                    id="categoryForecastChart">
+                  </canvas>
+
+                  <div class="donut-center">
+
+                    <span>Projected Total</span>
+
+                    <strong>
+
+                      {{ data.predicted_expenses |
+                        currency:'CAD':'symbol':'1.0-0' }}
+
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="category-legend">
+
+                @for (
+                  category of activeCategories;
+                  track category.name
+                ) {
+
+                  @if (category.predicted > 0) {
+
+                    <div class="legend-row">
+
+                      <span
+                        class="category-dot"
+                        [style.background]="category.color">
+                      </span>
+
+                      <span class="category-name">
+
+                        {{ category.name }}
+
+                      </span>
+
+                      <strong>
+
+                        {{ category.predicted |
+                          currency:'CAD':'symbol':'1.2-2' }}
+
+                      </strong>
+
+                      <span class="category-percentage">
+
+                        {{ category.percentage |
+                          number:'1.0-1' }}%
+
+                      </span>
+
+                    </div>
+
+                  }
+
+                }
+
+              </div>
+
+            } @else {
+
+              <div class="empty-chart">
+
+                <ion-icon
+                  name="pie-chart-outline">
+                </ion-icon>
+
+                <p>
+                  No positive category expenses
+                  are currently projected.
+                </p>
+
+              </div>
+
+            }
+
+          </ion-card-content>
+
+        </ion-card>
+
+
+        <!-- CATEGORY COMPARISON CHART -->
+
+        <ion-card class="chart-card">
+
+          <ion-card-content>
+
+            <div class="section-heading">
+
+              <h2>Category Comparison</h2>
+
+              <p>
+
+                {{ lastCompletedMonth }}
+                spending compared with
+                {{ formatMonth(data.forecast_month) }}
+
+              </p>
+
+            </div>
+
+            @if (activeCategories.length > 0) {
+
+              <div class="comparison-chart-container">
+
+                <canvas
+                  id="categoryComparisonChart">
+                </canvas>
+
+              </div>
+
+            } @else {
+
+              <div class="empty-chart">
+
+                <ion-icon
+                  name="analytics-outline">
+                </ion-icon>
+
+                <p>
+                  No category expenses available
+                  for comparison.
+                </p>
+
+              </div>
+
+            }
+
+          </ion-card-content>
+
+        </ion-card>
+
+      </div>
+
+
+      <!-- SMART SPENDING INSIGHTS -->
+
+      <ion-card class="insights-card">
+
+        <ion-card-content>
+
+          <div class="insights-heading">
+
+            <ion-icon
+              name="sparkles-outline">
+            </ion-icon>
+
+            <h2>Smart Spending Insights</h2>
+
+          </div>
+
+          <p class="insights-subtitle">
+            Discover patterns in your projected
+            monthly expenses.
+          </p>
+
+          <div class="insights-grid">
+
+            @for (
+              insight of data.insights;
+              track insight.type
+            ) {
+
+              <div
+                class="insight-item"
+                [class.warning-insight]="
+                  insight.type === 'over_budget'
+                ">
+
+                <div class="insight-icon">
+
+                  <ion-icon
+                    [name]="getInsightIcon(insight.type)">
+                  </ion-icon>
+
+                </div>
+
+                <div>
+
+                  <h3>{{ insight.title }}</h3>
+
+                  <p>{{ insight.message }}</p>
+
+                </div>
+
+              </div>
+
+            } @empty {
+
+              <p>
+                No additional spending insights
+                are available yet.
+              </p>
+
+            }
+
+          </div>
+
+        </ion-card-content>
+
+      </ion-card>
+
+
+      <!-- FORECAST DISCLAIMER -->
+
+      <div class="forecast-disclaimer">
+
+        <ion-icon
+          name="information-circle-outline">
+        </ion-icon>
+
+        <p>
+          Forecasts are estimates based on your recorded
+          historical expenses. Actual future spending
+          may differ from these predictions.
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>

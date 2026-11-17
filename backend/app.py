@@ -15,6 +15,7 @@ from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from db import get_db_connection
+from budget_forecast import generate_forecast
 from ai.predict import predict_expense_category
 
 app = Flask(__name__)
@@ -777,6 +778,33 @@ def save_monthly_budget():
     finally:
         cursor.close()
         conn.close()
+
+
+# ==========================================
+# AI BUDGET FORECASTING
+# ==========================================
+
+@app.get("/api/forecast")
+@login_required
+def get_budget_forecast():
+
+    try:
+
+        user_id = g.current_user["id"]
+
+        forecast = generate_forecast(user_id)
+
+        return jsonify(forecast), 200
+
+    except Exception:
+
+        app.logger.exception(
+            "Failed to generate budget forecast"
+        )
+
+        return jsonify({
+            "message": "Unable to generate budget forecast"
+        }), 500
 
 
 if __name__ == "__main__":
