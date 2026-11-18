@@ -1,4 +1,3 @@
-
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
@@ -13,17 +12,34 @@
   <div class="page-container">
 
     <!-- Welcome Section -->
-    <h1>
-      @if (firstName) {
-        Welcome back, {{ firstName }}!
-      } @else {
-        Welcome back!
-      }
-    </h1>
 
-    <p class="page-subtitle">
-      Here's an overview of your finances.
-    </p>
+    <div class="welcome-section">
+
+      <div class="welcome-content">
+
+        <span class="welcome-eyebrow">
+          YOUR FINANCIAL OVERVIEW
+        </span>
+
+        <h1>
+          @if (firstName) {
+          Welcome back, {{ firstName }}!
+          } @else {
+          Welcome back!
+          }
+        </h1>
+
+        <p class="page-subtitle">
+          Here's what's happening with your finances.
+        </p>
+
+      </div>
+
+      <div class="month-badge">
+        {{ currentMonthLabel }}
+      </div>
+
+    </div>
 
     <!-- ===================================== -->
     <!-- MONTHLY FINANCIAL SUMMARY             -->
@@ -32,30 +48,41 @@
     <div class="summary-grid">
 
       <!-- Monthly Budget Remaining -->
-      <ion-card class="summary-card balance-card">
+      <ion-card class="summary-card balance-card" [class.over-budget]="monthlyBudget !== null && budgetRemaining < 0"
+        [class.no-budget]="monthlyBudget === null">
         <ion-card-content>
 
           <p>Monthly Budget Remaining</p>
 
           @if (monthlyBudget !== null) {
 
-            <h2>
-              {{ budgetRemaining | currency:'CAD':'symbol':'1.2-2' }}
-            </h2>
+          <h2>
+            {{ budgetRemaining | currency:'CAD':'symbol':'1.2-2' }}
+          </h2>
 
-            @if (budgetRemaining < 0) {
-              <small>
-                Over budget by
-                {{ -budgetRemaining | currency:'CAD':'symbol':'1.2-2' }}
-              </small>
+          @if (budgetRemaining < 0) { <small>
+            Over budget by
+            {{ -budgetRemaining | currency:'CAD':'symbol':'1.2-2' }}
+            </small>
             } @else {
-              <small>
-                {{ budgetPercentage | number:'1.0-1' }}%
-                of budget used
-              </small>
+            <small>
+              {{ budgetPercentage | number:'1.0-1' }}%
+              of budget used
+            </small>
+
+            <div class="budget-progress-track">
+
+              <div class="budget-progress-fill" [style.width.%]="budgetPercentage > 100
+      ? 100
+      : budgetPercentage < 0
+        ? 0
+        : budgetPercentage">
+              </div>
+
+            </div>
             }
 
-          } @else {
+            } @else {
 
             <h2>Not Set</h2>
 
@@ -63,7 +90,7 @@
               Set a monthly budget to get started
             </small>
 
-          }
+            }
 
         </ion-card-content>
       </ion-card>
@@ -76,13 +103,13 @@
 
           @if (monthlyBudget !== null) {
 
-            <h2>
-              {{ monthlyBudget | currency:'CAD':'symbol':'1.2-2' }}
-            </h2>
+          <h2>
+            {{ monthlyBudget | currency:'CAD':'symbol':'1.2-2' }}
+          </h2>
 
           } @else {
 
-            <h2>Not Set</h2>
+          <h2>Not Set</h2>
 
           }
 
@@ -114,99 +141,103 @@
 
     <div class="dashboard-grid">
 
-      
-<!-- Spending Overview -->
-<ion-card>
-  <ion-card-content>
 
-    <h2>Spending Overview</h2>
-    <p>Monthly spending by category</p>
-
-    @if (isLoadingExpenses) {
-
-      <p>Loading spending overview...</p>
-
-    } @else if (expenseError) {
-
-      <p>{{ expenseError }}</p>
-
-    } @else if (categorySpending.length === 0) {
-
-      <p class="empty-spending">
-        No expenses recorded for {{ currentMonthLabel }} yet.
-      </p>
-
-    } @else {
-
-      @for (item of categorySpending; track item.category) {
-
-        <div class="spending-row">
-
-          <div class="spending-label">
-            <span>{{ item.category }}</span>
-
-            <span>
-              {{ item.amount | currency:'CAD':'symbol':'1.2-2' }}
-            </span>
-          </div>
-
-          <div class="bar-track">
-            <div
-              class="bar-fill"
-              [style.width.%]="item.percentage">
-            </div>
-          </div>
-
-          <small class="spending-percentage">
-            {{ item.percentage | number:'1.0-1' }}%
-            of monthly spending
-          </small>
-
-        </div>
-
-      }
-
-    }
-
-  </ion-card-content>
-</ion-card>
-
-
-      <!-- Quick Actions -->
+      <!-- Spending Overview -->
       <ion-card>
         <ion-card-content>
 
-          <h2>Quick Actions</h2>
+          <h2>Spending Overview</h2>
+          <p>Monthly spending by category</p>
 
-          <!-- Add Expense -->
-          <ion-button
-            expand="block"
-            routerLink="/add-expense">
-            Add Expense
-          </ion-button>
+          @if (isLoadingExpenses) {
 
-          <!-- View Wallet -->
-          <ion-button
-            expand="block"
-            routerLink="/wallet">
-            View Wallet
-          </ion-button>
+          <p>Loading spending overview...</p>
 
-          <!-- Set/Edit Monthly Budget -->
-          <ion-button
-            expand="block"
-            class="budget-action-btn"
-            (click)="openBudgetModal()">
+          } @else if (expenseError) {
 
-            {{ monthlyBudget === null
-              ? 'Set Monthly Budget'
-              : 'Edit Monthly Budget' }}
+          <p>{{ expenseError }}</p>
 
-          </ion-button>
+          } @else if (categorySpending.length === 0) {
+
+          <p class="empty-spending">
+            No expenses recorded for {{ currentMonthLabel }} yet.
+          </p>
+
+          } @else {
+
+          @for (item of categorySpending; track item.category) {
+
+          <div class="spending-row">
+
+            <div class="spending-label">
+              <span>{{ item.category }}</span>
+
+              <span>
+                {{ item.amount | currency:'CAD':'symbol':'1.2-2' }}
+              </span>
+            </div>
+
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="item.percentage">
+              </div>
+            </div>
+
+            <small class="spending-percentage">
+              {{ item.percentage | number:'1.0-1' }}%
+              of monthly spending
+            </small>
+
+          </div>
+
+          }
+
+          }
 
         </ion-card-content>
       </ion-card>
 
+
+      <!-- Quick Actions -->
+
+      <ion-card class="quick-actions-card">
+
+        <ion-card-content>
+
+          <h2>Quick Actions</h2>
+
+          <p class="section-description">
+            Manage your finances in one place.
+          </p>
+
+          <ion-button class="primary-action" expand="block" routerLink="/add-expense">
+
+            + Add Expense
+
+          </ion-button>
+
+          <ion-button class="secondary-action" expand="block" routerLink="/wallet">
+
+            View Wallet
+
+          </ion-button>
+
+          <ion-button class="secondary-action budget-action-btn" expand="block" (click)="openBudgetModal()">
+
+            {{ monthlyBudget === null
+            ? 'Set Monthly Budget'
+            : 'Edit Monthly Budget' }}
+
+          </ion-button>
+
+          <ion-button class="secondary-action" expand="block" routerLink="/budget-forecast">
+
+            Budget Forecast
+
+          </ion-button>
+
+        </ion-card-content>
+
+      </ion-card>
     </div>
 
     <!-- ===================================== -->
@@ -216,60 +247,66 @@
     <ion-card class="transactions-card">
       <ion-card-content>
 
-        <h2>Recent Expenses</h2>
+        <div class="section-header">
+
+          <h2>Recent Expenses</h2>
+
+          <a routerLink="/wallet">
+            View All
+          </a>
+
+        </div>
 
         <!-- Loading -->
         @if (isLoadingExpenses) {
 
-          <p>Loading recent expenses...</p>
+        <p>Loading recent expenses...</p>
 
         }
 
         <!-- Error -->
         @else if (expenseError) {
 
-          <p>{{ expenseError }}</p>
+        <p>{{ expenseError }}</p>
 
-          <ion-button
-            fill="outline"
-            (click)="loadRecentExpenses()">
-            Try Again
-          </ion-button>
+        <ion-button fill="outline" (click)="loadRecentExpenses()">
+          Try Again
+        </ion-button>
 
         }
 
         <!-- No Expenses -->
         @else if (recentExpenses.length === 0) {
 
-          <p>
-            No expenses recorded yet.
-            Add your first expense to get started!
-          </p>
+        <p>
+          No expenses recorded yet.
+          Add your first expense to get started!
+        </p>
 
         }
 
         <!-- Display Recent Expenses -->
         @else {
 
-          @for (expense of recentExpenses; track expense.id) {
+        @for (expense of recentExpenses; track expense.id) {
 
-            <div class="transaction">
+        <div class="transaction">
 
-              <div>
-                <strong>
-                  {{ expense.expense_name }}
-                </strong>
+          <div>
+            <strong>
+              {{ expense.expense_name }}
+            </strong>
 
-                <p>{{ expense.category }}</p>
-              </div>
+            <p>{{ expense.category }}</p>
+          </div>
 
-              <strong>
-                -{{ expense.amount | currency:'CAD':'symbol':'1.2-2' }}
-              </strong>
+          <strong>
+            -{{ expense.amount | currency:'CAD':'symbol':'1.2-2' }}
+          </strong>
 
-            </div>
+        </div>
 
-          }
+        }
 
         }
 
@@ -282,10 +319,7 @@
   <!-- SET / EDIT MONTHLY BUDGET MODAL       -->
   <!-- ===================================== -->
 
-  <ion-modal
-    [isOpen]="isBudgetModalOpen"
-    (didDismiss)="closeBudgetModal()"
-    cssClass="budget-modal">
+  <ion-modal [isOpen]="isBudgetModalOpen" (didDismiss)="closeBudgetModal()" cssClass="budget-modal">
 
     <ng-template>
 
@@ -293,8 +327,8 @@
 
         <h2>
           {{ monthlyBudget === null
-            ? 'Set Monthly Budget'
-            : 'Edit Monthly Budget' }}
+          ? 'Set Monthly Budget'
+          : 'Edit Monthly Budget' }}
         </h2>
 
         <p>
@@ -303,33 +337,22 @@
         </p>
 
         <!-- Budget Amount Input -->
-        <ion-input
-          label="Budget Amount (CAD)"
-          labelPlacement="stacked"
-          type="number"
-          min="0.01"
-          step="0.01"
-          placeholder="e.g. 1000.00"
-          [(ngModel)]="budgetInput">
+        <ion-input label="Budget Amount (CAD)" labelPlacement="stacked" type="number" min="0.01" step="0.01"
+          placeholder="e.g. 1000.00" [(ngModel)]="budgetInput">
         </ion-input>
 
         <!-- Modal Buttons -->
         <div class="budget-modal-actions">
 
-          <ion-button
-            fill="outline"
-            [disabled]="isSavingBudget"
-            (click)="closeBudgetModal()">
+          <ion-button fill="outline" [disabled]="isSavingBudget" (click)="closeBudgetModal()">
             Cancel
           </ion-button>
 
-          <ion-button
-            [disabled]="isSavingBudget"
-            (click)="saveMonthlyBudget()">
+          <ion-button [disabled]="isSavingBudget" (click)="saveMonthlyBudget()">
 
             {{ isSavingBudget
-              ? 'Saving...'
-              : 'Save Budget' }}
+            ? 'Saving...'
+            : 'Save Budget' }}
 
           </ion-button>
 
