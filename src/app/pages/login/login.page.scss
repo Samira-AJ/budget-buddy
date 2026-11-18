@@ -1,89 +1,423 @@
-.login-container {
-    min-height: 100%;
+/* =====================================================
+   BUDGET BUDDY 2.0
+   Authentication — Midnight Emerald
+   ===================================================== */
+
+/* PAGE BACKGROUND */
+
+ion-content {
+    --background: var(--bb-background);
+}
+
+/* MAIN CONTAINER */
+
+.login-container,
+.signup-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px;
-    background: #F8F3EA;
+
+    padding: 32px 24px;
+
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(16, 185, 129, 0.12),
+            transparent 45%),
+        var(--bb-background);
+
+    font-family: var(--bb-font-family);
 }
 
-.branding {
-    text-align: center;
-    margin-bottom: 30px;
+/* ==============================
+   BRANDING
+   ============================== */
 
-    ion-icon {
-        font-size: 45px;
-        color: #0B1957;
+.branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    margin-bottom: 28px;
+
+    .brand-icon {
+        width: 58px;
+        height: 58px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: var(--bb-accent-soft);
+        border: 1px solid var(--bb-border-accent);
+        border-radius: 16px;
+
+        color: var(--bb-success);
+
+        margin-bottom: 16px;
+
+        ion-icon {
+            font-size: 30px;
+        }
+
+        .brand-letter {
+            font-size: 30px;
+            font-weight: 700;
+        }
     }
 
     h2 {
-        color: #0B1957;
-        font-size: 24px;
+        margin: 0 0 8px;
+
+        font-size: 26px;
         font-weight: 700;
-    }
-}
+        letter-spacing: -0.8px;
 
-.login-card {
-    width: 100%;
-    max-width: 430px;
-    background: #D1E8FF;
-    padding: 35px;
-    border-radius: 18px;
-
-    h1 {
-        color: #0B1957;
-        text-align: center;
-        font-size: 28px;
-        margin-bottom: 10px;
+        color: var(--bb-text);
     }
 
     p {
-        text-align: center;
-        color: #0B1957;
-        margin-bottom: 30px;
+        margin: 0;
+        font-size: 13px;
+        color: var(--bb-text-muted);
     }
 }
 
+/* ==============================
+   AUTHENTICATION CARDS
+   ============================== */
+
+.login-card,
+.signup-card {
+    width: 100%;
+    max-width: 440px;
+
+    padding: 32px;
+
+    background: var(--bb-surface);
+    border: 1px solid var(--bb-border);
+    border-radius: var(--bb-radius-xl);
+
+    box-shadow: var(--bb-shadow-lg);
+
+    h1 {
+        margin: 0 0 8px;
+
+        color: var(--bb-text);
+
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.7px;
+        line-height: 1.3;
+    }
+
+    >p:not(.form-error) {
+        margin: 0 0 28px;
+
+        color: var(--bb-text-muted);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+.signup-card {
+    max-width: 480px;
+}
+
+/* ==============================
+   FORM GROUPS
+   ============================== */
+
 .form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
     margin-bottom: 20px;
 
     label {
-        display: block;
-        color: #0B1957;
-        font-weight: 600;
-        margin-bottom: 8px;
-    }
+        color: var(--bb-text);
 
-    ion-input {
-        --background: #F8F3EA;
-        --padding-start: 14px;
-        --padding-end: 14px;
-        border-radius: 10px;
-        min-height: 48px;
+        font-size: 13px;
+        font-weight: 500;
     }
 }
+
+.signup-card .form-group {
+    margin-bottom: 16px;
+}
+
+/* FIRST AND LAST NAME */
+
+.name-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.name-row .form-group {
+    min-width: 0;
+}
+
+/* ==============================
+   INPUT FIELDS
+   ============================== */
+
+ion-input {
+    --background: var(--bb-input);
+    --color: var(--bb-text);
+
+    --placeholder-color: var(--bb-text-muted);
+    --placeholder-opacity: 0.8;
+
+    --padding-start: 14px;
+    --padding-end: 14px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+
+    --highlight-color-focused: var(--bb-accent);
+
+    min-height: 48px;
+    width: 100%;
+
+    background: var(--bb-input);
+    border: 1px solid var(--bb-border);
+    border-radius: var(--bb-radius-md);
+
+    font-family: var(--bb-font-family);
+    font-size: 14px;
+
+    transition:
+        border-color var(--bb-transition),
+        box-shadow var(--bb-transition);
+}
+
+ion-input:hover {
+    border-color: var(--bb-text-muted);
+}
+
+ion-input:focus-within {
+    border-color: var(--bb-accent);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.password-hint {
+    font-size: 11px;
+    color: var(--bb-text-muted);
+    line-height: 1.5;
+}
+
+/* ==============================
+   FORGOT PASSWORD
+   ============================== */
 
 .forgot-password {
-    text-align: right;
-    margin-bottom: 25px;
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -4px;
+    margin-bottom: 24px;
 
     a {
-        color: #0B1957;
+        color: var(--bb-success);
+        font-size: 12px;
+        font-weight: 500;
+
         cursor: pointer;
-        font-size: 14px;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
     }
 }
 
-.signup-link {
-    text-align: center;
-    margin-top: 25px;
+/* ==============================
+   PRIMARY ACTION BUTTON
+   ============================== */
+
+ion-button {
+    --background: var(--bb-accent);
+    --background-hover: var(--bb-accent-hover);
+    --background-activated: var(--bb-accent-hover);
+
+    --color: var(--bb-button-text);
+    --border-radius: var(--bb-radius-md);
+    --box-shadow: none;
+
+    width: 100%;
+    min-height: 48px;
+
+    margin: 8px 0 0;
+
+    font-family: var(--bb-font-family);
     font-size: 14px;
-    color: #0B1957;
+    font-weight: 600;
+
+    text-transform: none;
+    letter-spacing: 0;
+
+    transition: var(--bb-transition);
+}
+
+ion-button[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   ERROR MESSAGES
+   ============================== */
+
+.form-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 16px;
+    padding: 12px 14px;
+
+    background: var(--bb-danger-soft);
+    color: var(--bb-danger);
+
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: var(--bb-radius-md);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    ion-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+}
+
+/* ==============================
+   AUTHENTICATION LINKS
+   ============================== */
+
+.signup-link,
+.login-link {
+    margin-top: 24px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--bb-border);
+
+    text-align: center;
+
+    color: var(--bb-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
 
     a {
-        color: #0B1957;
-        font-weight: 700;
-        margin-left: 5px;
+        margin-left: 4px;
+
+        color: var(--bb-success);
+        font-weight: 600;
+
+        cursor: pointer;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+
+.auth-footer {
+    margin-top: 24px;
+
+    color: var(--bb-text-muted);
+
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.2px;
+}
+
+/* ==============================
+   ENTRY ANIMATION
+   ============================== */
+
+.branding,
+.login-card,
+.signup-card,
+.auth-footer {
+    animation: fade-in 350ms ease-out both;
+}
+
+.login-card,
+.signup-card {
+    animation-delay: 70ms;
+}
+
+.auth-footer {
+    animation-delay: 140ms;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 480px) {
+
+    .login-container,
+    .signup-container {
+        padding: 24px 16px;
+    }
+
+    .login-card,
+    .signup-card {
+        padding: 24px 20px;
+    }
+
+    .branding {
+        margin-bottom: 24px;
+    }
+
+    .branding h2 {
+        font-size: 23px;
+    }
+
+    .login-card h1,
+    .signup-card h1 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .name-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

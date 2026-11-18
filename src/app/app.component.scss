@@ -1,62 +1,138 @@
+/* =====================================================
+   BUDGET BUDDY 2.0
+   Application Shell — Midnight Emerald
+   ===================================================== */
+
+/* ==============================
+   SIDEBAR
+   ============================== */
+
 ion-menu {
   --width: 245px;
-  --background: #0B1957;
+  --background: var(--bb-sidebar);
+  --ion-background-color: var(--bb-sidebar);
+}
+
+ion-menu::part(container) {
+  border-right: 1px solid var(--bb-border);
 }
 
 .sidebar {
-  --background: #0B1957;
+  --background: var(--bb-sidebar);
+  --color: var(--bb-text);
 }
+
+/* ==============================
+   SIDEBAR BRAND
+   ============================== */
 
 .sidebar-brand {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 30px 20px;
-  color: #F8F3EA;
+  color: var(--bb-text);
+
+  border-bottom: 1px solid var(--bb-border);
+  margin-bottom: 14px;
 
   ion-icon {
-    font-size: 30px;
+    font-size: 26px;
+    color: var(--bb-success);
+    background: var(--bb-accent-soft);
+    padding: 10px;
+    border-radius: var(--bb-radius-md);
+    flex-shrink: 0;
   }
 
   h2 {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
   }
 }
 
+/* ==============================
+   NAVIGATION
+   ============================== */
+
 ion-list {
-  background: #0B1957;
-  padding: 10px;
+  background: var(--bb-sidebar);
+  padding: 10px 12px;
 }
 
 ion-item {
-  --background: #0B1957;
-  --color: #F8F3EA;
-  --border-radius: 10px;
-  margin-bottom: 8px;
+  --background: transparent;
+  --color: var(--bb-text-muted);
+  --border-radius: var(--bb-radius-md);
+  --background-hover: var(--bb-surface);
+  --background-hover-opacity: 1;
+  --background-activated: var(--bb-accent-soft);
+  --min-height: 48px;
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+  --border-width: 0;
+
+  margin-bottom: 6px;
   cursor: pointer;
 
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: var(--bb-transition);
+
   ion-icon {
-    color: #F8F3EA;
+    color: var(--bb-text-muted);
+    font-size: 21px;
+    margin-inline-end: 12px;
+    transition: var(--bb-transition);
   }
 }
+
+ion-item:hover {
+  --background: var(--bb-surface);
+  --color: var(--bb-text);
+
+  ion-icon {
+    color: var(--bb-text);
+  }
+}
+
+/* Selected navigation item */
 
 ion-item.selected {
-  --background: #9ECCFA;
-  --color: #0B1957;
+  --background: var(--bb-accent-soft);
+  --color: var(--bb-success);
+  --background-hover: var(--bb-accent-soft);
+
+  font-weight: 600;
 
   ion-icon {
-    color: #0B1957;
+    color: var(--bb-success);
   }
 }
 
+/* Logout */
 
-/* =========================================
+ion-item[routerLink="/login"] {
+  margin-top: 24px;
+
+  &:hover {
+    --background: var(--bb-danger-soft);
+    --color: var(--bb-danger);
+
+    ion-icon {
+      color: var(--bb-danger);
+    }
+  }
+}
+
+/* ==============================
    GLOBAL NOTIFICATION BELL
-========================================= */
+   ============================== */
 
 .global-notification-btn {
-
   position: fixed;
 
   top: 8px;
@@ -71,51 +147,46 @@ ion-item.selected {
   align-items: center;
   justify-content: center;
 
-  background: transparent;
-  color: #0B1957;
+  background: var(--bb-surface);
+  color: var(--bb-text-muted);
 
-  border: none;
-  border-radius: 50%;
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-md);
 
   padding: 0;
 
   cursor: pointer;
 
-  transition: background 0.2s ease;
-
+  transition:
+    background var(--bb-transition),
+    color var(--bb-transition),
+    border-color var(--bb-transition);
 }
-
 
 .global-notification-btn ion-icon {
-
-  font-size: 27px;
-
+  font-size: 23px;
 }
-
 
 .global-notification-btn:hover {
-
-  background: #D1E8FF;
-
+  background: var(--bb-accent-soft);
+  color: var(--bb-success);
+  border-color: var(--bb-border-accent);
 }
-
 
 .global-notification-btn:focus-visible {
-
-  outline: 2px solid #0B1957;
+  outline: 2px solid var(--bb-accent);
   outline-offset: 3px;
-
 }
 
-
-/* Unread notification badge */
+/* ==============================
+   UNREAD NOTIFICATION BADGE
+   ============================== */
 
 .notification-count {
-
   position: absolute;
 
-  top: 0;
-  right: -3px;
+  top: -4px;
+  right: -5px;
 
   min-width: 19px;
   height: 19px;
@@ -126,27 +197,23 @@ ion-item.selected {
   align-items: center;
   justify-content: center;
 
-  background: #0B1957;
-  color: #F8F3EA;
+  background: var(--bb-accent);
+  color: var(--bb-button-text);
 
-  border: 2px solid #F8F3EA;
-  border-radius: 20px;
+  border: 2px solid var(--bb-background);
+  border-radius: var(--bb-radius-full);
 
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
-
 }
 
-
-/* Responsive styling */
+/* ==============================
+   RESPONSIVE STYLING
+   ============================== */
 
 @media (max-width: 768px) {
-
   .global-notification-btn {
-
     right: 14px;
-
   }
-
 }

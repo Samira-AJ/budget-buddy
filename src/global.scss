@@ -1,145 +1,376 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* =====================================================
+   BUDGET BUDDY 2.0
+   Global Styles — Midnight Emerald
+   ===================================================== */
 
-/* Core CSS required for Ionic components to work properly */
+/* Ionic Core CSS */
+
 @import "@ionic/angular/css/core.css";
 
-/* Basic CSS for apps built with Ionic */
+/* Basic Ionic CSS */
+
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Ionic CSS Utilities */
+
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Inter Font */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/*
+   System-based dark mode removed.
+   Budget Buddy uses its own dark theme.
+*/
+
+/* ==============================
+   GLOBAL RESET
+   ============================== */
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--bb-font-family);
+  color: var(--bb-text);
+  background: var(--bb-background);
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #0B1957;
-    background: #F8F3EA;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
 }
+
+ion-app {
+  background: var(--bb-background);
+  font-family: var(--bb-font-family);
+}
+
+::selection {
+  background: var(--bb-accent);
+  color: var(--bb-button-text);
+}
+
+/* ==============================
+   PAGE BACKGROUNDS
+   ============================== */
 
 ion-content {
-    --background: #F8F3EA;
+  --background: var(--bb-background);
+  --color: var(--bb-text);
 }
+
+/* ==============================
+   HEADERS
+   ============================== */
+
+ion-header {
+  box-shadow: none !important;
+}
+
+ion-header::after {
+  display: none;
+}
+
+ion-toolbar {
+  --background: var(--bb-background);
+  --color: var(--bb-text);
+  --border-color: var(--bb-border);
+  --border-width: 0 0 1px 0;
+}
+
+ion-title {
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+ion-menu-button {
+  --color: var(--bb-text);
+}
+
+/* ==============================
+   CARDS
+   ============================== */
 
 ion-card {
-    --background: #D1E8FF;
-    --color: #0B1957;
-    border-radius: 16px;
-    box-shadow: none;
-    margin: 0;
+  --background: var(--bb-surface);
+  --color: var(--bb-text);
+
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: none;
+  margin: 0;
 }
 
-ion-button {
-    --background: #0B1957;
-    --color: #F8F3EA;
-    --border-radius: 10px;
-    text-transform: none;
-    font-weight: 600;
-    min-height: 44px;
+ion-card-title {
+  --color: var(--bb-text);
+  font-weight: 600;
 }
+
+ion-card-subtitle {
+  --color: var(--bb-text-muted);
+}
+
+/* ==============================
+   BUTTONS
+   ============================== */
+
+ion-button {
+  --background: var(--bb-accent);
+  --background-hover: var(--bb-accent-hover);
+  --background-activated: var(--bb-accent-hover);
+  --color: var(--bb-button-text);
+  --border-radius: var(--bb-radius-md);
+  --box-shadow: none;
+
+  text-transform: none;
+  font-family: var(--bb-font-family);
+  font-weight: 600;
+  letter-spacing: 0;
+  min-height: 44px;
+}
+
+ion-button[fill="outline"] {
+  --background: transparent;
+  --color: var(--bb-success);
+  --border-color: var(--bb-accent);
+  --border-width: 1px;
+  --background-hover: var(--bb-accent-soft);
+}
+
+ion-button[fill="clear"] {
+  --background: transparent;
+  --color: var(--bb-success);
+  --background-hover: var(--bb-accent-soft);
+}
+
+/* ==============================
+   FORM INPUTS
+   ============================== */
 
 ion-input,
 ion-select,
 ion-textarea {
-    --color: #0B1957;
-    --placeholder-color: #0B1957;
+  --color: var(--bb-text);
+  --placeholder-color: var(--bb-text-muted);
+  --placeholder-opacity: 1;
+  --background: var(--bb-input);
+  --highlight-color-focused: var(--bb-accent);
+
+  font-family: var(--bb-font-family);
 }
 
+input,
+select,
+textarea {
+  font-family: var(--bb-font-family);
+  color: var(--bb-text);
+  background: var(--bb-input);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--bb-text-muted);
+}
+
+select option {
+  background: var(--bb-surface);
+  color: var(--bb-text);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--bb-accent);
+  outline-offset: 2px;
+}
+
+/* ==============================
+   LISTS AND ITEMS
+   ============================== */
+
+ion-list {
+  background: transparent;
+}
+
+ion-item {
+  --background: var(--bb-surface);
+  --color: var(--bb-text);
+  --border-color: var(--bb-border);
+}
+
+/* ==============================
+   PAGE LAYOUT
+   ============================== */
+
 .page-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px;
 }
 
 .page-heading {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 8px;
+  color: var(--bb-text);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  margin-bottom: 8px;
 }
 
 .page-subtitle {
-    margin-bottom: 28px;
+  color: var(--bb-text-muted);
+  margin-bottom: 28px;
 }
 
-@media (max-width: 768px) {
-    .page-container {
-        padding: 18px;
-    }
+/* ==============================
+   REUSABLE DESIGN CLASSES
+   ============================== */
 
-    .page-heading {
-        font-size: 24px;
-    }
+.bb-card {
+  background: var(--bb-surface);
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-lg);
+  padding: 20px;
 }
 
+.bb-text-muted {
+  color: var(--bb-text-muted);
+}
 
-/* Wallet expense options dropdown */
+.bb-text-success {
+  color: var(--bb-success);
+}
+
+.bb-text-warning {
+  color: var(--bb-warning);
+}
+
+.bb-text-danger {
+  color: var(--bb-danger);
+}
+
+.bb-text-accent {
+  color: var(--bb-accent);
+}
+
+/* ==============================
+   WALLET EXPENSE OPTIONS
+   ============================== */
 
 ion-popover.expense-popover {
   --width: 190px;
-  --background: #ffffff;
-  --box-shadow: 0 6px 20px rgba(16, 30, 93, 0.15);
-  --border-radius: 10px;
+  --background: var(--bb-surface);
+  --box-shadow: var(--bb-shadow-lg);
+  --border-radius: var(--bb-radius-md);
 }
 
 ion-popover.expense-popover ion-list {
   padding: 6px;
-  background: white;
+  background: var(--bb-surface);
 }
 
 ion-popover.expense-popover ion-item {
-  --background: white;
-  --color: #101e5d;
+  --background: var(--bb-surface);
+  --color: var(--bb-text);
   --border-radius: 7px;
   font-size: 14px;
 }
 
 ion-popover.expense-popover ion-item:hover {
-  --background: #e9f2ff;
+  --background: var(--bb-surface-hover);
 }
 
 ion-popover.expense-popover ion-icon {
-  color: #101e5d;
+  color: var(--bb-text-muted);
   font-size: 18px;
 }
 
+/* ==============================
+   MONTHLY BUDGET MODAL
+   ============================== */
 
 ion-modal.budget-modal {
   --width: 420px;
   --height: 340px;
-  --border-radius: 16px;
-  --box-shadow: 0 8px 28px rgba(16, 30, 93, 0.2);
+  --background: var(--bb-surface);
+  --border-radius: var(--bb-radius-xl);
+  --box-shadow: var(--bb-shadow-lg);
+}
+
+/* ==============================
+   OVERLAYS
+   ============================== */
+
+ion-alert {
+  --background: var(--bb-surface);
+}
+
+ion-popover {
+  --background: var(--bb-surface);
+}
+
+ion-loading {
+  --background: var(--bb-surface);
+  --spinner-color: var(--bb-accent);
+}
+
+ion-spinner {
+  color: var(--bb-accent);
+}
+
+/* ==============================
+   SCROLLBARS
+   ============================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bb-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bb-border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bb-text-muted);
+}
+
+/* ==============================
+   RESPONSIVE LAYOUTS
+   ============================== */
+
+@media (max-width: 768px) {
+
+  .page-container {
+    padding: 18px;
+  }
+
+  .page-heading {
+    font-size: 24px;
+  }
 }
 
 @media (max-width: 480px) {
+
   ion-modal.budget-modal {
     --width: 95%;
   }
