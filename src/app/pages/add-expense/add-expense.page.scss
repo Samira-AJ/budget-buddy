@@ -1,216 +1,525 @@
-:host {
-  --budget-navy: #101e5c;
-  --budget-blue: #d1e6ff;
-  --budget-cream: #f8f4ec;
-}
+/* =====================================================
+   BUDGET BUDDY 2.0
+   Add Expense — Midnight Emerald
+   ===================================================== */
 
 ion-content {
-  --background: var(--budget-cream);
+  --background: var(--bb-background);
 }
 
 ion-toolbar {
-  --background: var(--budget-cream);
-  --color: var(--budget-navy);
+  --background: var(--bb-background);
+  --color: var(--bb-text);
 }
+
+/* ==============================
+   PAGE LAYOUT
+   ============================== */
 
 .page-container {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 32px 20px 60px;
+  padding: 32px 24px 60px;
 }
 
 .page-heading {
-  margin-bottom: 24px;
+  max-width: 720px;
+  margin: 0 auto 28px;
 
   h1 {
-    color: var(--budget-navy);
-    font-size: 28px;
+    color: var(--bb-text);
+
+    font-size: 30px;
     font-weight: 700;
+    letter-spacing: -0.8px;
+
     margin: 0 0 10px;
   }
 
   p {
-    color: var(--budget-navy);
-    font-size: 15px;
+    color: var(--bb-text-muted);
+
+    font-size: 14px;
+    line-height: 1.6;
+
     margin: 0;
-    line-height: 1.5;
   }
 }
 
+.page-eyebrow {
+  display: block;
+
+  color: var(--bb-success);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 10px;
+}
+
+/* ==============================
+   EXPENSE FORM CARD
+   ============================== */
+
 .expense-card {
+  --background: var(--bb-surface);
+  --color: var(--bb-text);
+
+  background: var(--bb-surface);
+
   max-width: 720px;
+  width: 100%;
   margin: 0 auto;
-  border-radius: 18px;
-  background: var(--budget-blue);
-  box-shadow: none;
+
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-xl);
+
+  box-shadow: var(--bb-shadow-sm);
 }
 
 ion-card-content {
-  padding: 30px !important;
+  padding: 32px;
 }
 
+/* ==============================
+   FORM GROUPS
+   ============================== */
+
 .form-group {
-  margin-bottom: 23px;
+  margin-bottom: 24px;
 
   label {
     display: block;
-    margin-bottom: 9px;
-    font-size: 14px;
+    margin-bottom: 10px;
+
+    font-size: 13px;
     font-weight: 600;
-    color: var(--budget-navy);
+
+    color: var(--bb-text);
 
     span {
-      color: #b3261e;
+      color: var(--bb-success);
+      margin-left: 2px;
+    }
+
+    small {
+      color: var(--bb-text-muted);
+      font-weight: 400;
+      font-size: 12px;
     }
   }
 }
 
+/* ==============================
+   INPUT FIELDS
+   ============================== */
+
 ion-input,
 ion-select,
 ion-textarea {
-  --background: #ffffff;
-  --color: var(--budget-navy);
-  --placeholder-color: #71809b;
-  --border-color: #c3d3e7;
-  --border-radius: 8px;
-  --padding-start: 12px;
-  --padding-end: 12px;
+  --background: var(--bb-input);
+  --color: var(--bb-text);
+
+  --placeholder-color: var(--bb-text-muted);
+  --placeholder-opacity: 0.8;
+
+  --border-color: var(--bb-border);
+  --border-radius: var(--bb-radius-md);
+  --border-width: 1px;
+
+  --highlight-color-focused: var(--bb-accent);
+  --highlight-color-valid: var(--bb-accent);
+  --highlight-color-invalid: var(--bb-danger);
+
+  --padding-start: 14px;
+  --padding-end: 14px;
+
+  font-family: var(--bb-font-family);
+  font-size: 14px;
+
+  transition: var(--bb-transition);
+}
+
+ion-input,
+ion-select {
+  min-height: 50px;
+}
+
+ion-input:hover,
+ion-select:hover,
+ion-textarea:hover {
+  --border-color: #64748B;
+}
+
+ion-input:focus-within,
+ion-select:focus-within,
+ion-textarea:focus-within {
+  --border-color: var(--bb-accent);
+
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.10);
+
+  border-radius: var(--bb-radius-md);
+}
+
+ion-select::part(icon) {
+  color: var(--bb-text-muted);
 }
 
 ion-textarea {
-  --padding-top: 10px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+
+  min-height: 100px;
 }
+
+/* ==============================
+   DATE INPUT
+   ============================== */
 
 .date-input {
   display: block;
+
   width: 100%;
-  min-height: 54px;
-  padding: 12px;
-  border: 1px solid #c3d3e7;
-  border-radius: 8px;
-  background: #ffffff;
-  color: var(--budget-navy);
-  font-size: 15px;
-  font-family: inherit;
-  color-scheme: light;
+  min-height: 50px;
+
+  padding: 12px 14px;
+
+  background: var(--bb-input);
+  color: var(--bb-text);
+
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-md);
+
+  font-family: var(--bb-font-family);
+  font-size: 14px;
+
+  color-scheme: dark;
+
+  transition: var(--bb-transition);
+}
+
+.date-input:hover {
+  border-color: #64748B;
 }
 
 .date-input:focus {
-  outline: 2px solid var(--budget-navy);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--bb-accent);
+
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* ==============================
+   AI CATEGORY ASSISTANT
+   ============================== */
+
+.ai-suggestion-container {
+  margin-top: 14px;
+  padding: 18px;
+
+  background: var(--bb-ai-surface);
+
+  border: 1px solid var(--bb-ai-border);
+  border-radius: var(--bb-radius-lg);
+}
+
+.ai-feature-label {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--bb-ai-text);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+
+  margin-bottom: 12px;
+}
+
+.ai-sparkle {
+  font-size: 20px;
+  color: var(--bb-ai-accent);
+  line-height: 1;
 }
 
 .ai-hint {
+  color: var(--bb-ai-muted);
+
   font-size: 12px;
-  color: #465a80;
-  margin: 9px 0 0;
+  line-height: 1.6;
+
+  margin: 0;
 }
 
-ion-note {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-}
+/* ==============================
+   AI LOADING STATE
+   ============================== */
 
-.form-actions {
-  margin-top: 30px;
-}
+.ai-loading {
+  display: flex;
+  align-items: center;
 
-.save-button {
-  --background: var(--budget-navy);
-  --background-hover: #203579;
-  --color: #ffffff;
-  --border-radius: 9px;
-  height: 48px;
-  font-weight: 600;
-  text-transform: none;
-}
+  gap: 10px;
 
-.cancel-button {
-  --background: var(--budget-navy);
-  --background-hover: #203579;
-  --color: #ffffff;
-  --border-radius: 9px;
-  height: 48px;
-  font-weight: 600;
-  text-transform: none;
-}
-
-.page-container {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 32px 20px 60px;
-}
-
-.page-heading {
-  max-width: 720px;
-  margin: 0 auto 24px;
-
-  h1 {
-    color: var(--budget-navy);
-    font-size: 28px;
-    font-weight: 700;
-    margin: 0 0 10px;
-  }
+  padding: 4px 0;
 
   p {
-    color: var(--budget-navy);
-    font-size: 15px;
+    color: var(--bb-ai-text);
+    font-size: 13px;
     margin: 0;
-    line-height: 1.5;
   }
 }
 
-.expense-card {
-  max-width: 720px;
-  width: 100%;
-  margin: 0 auto;
-  border-radius: 18px;
-  background: var(--budget-blue);
-  box-shadow: none;
+.ai-spinner {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  border: 2px solid var(--bb-ai-border);
+  border-top-color: var(--bb-ai-accent);
+
+  border-radius: 50%;
+
+  animation: ai-spin 800ms linear infinite;
 }
 
-
-.ai-suggestion-container {
-  margin-top: 12px;
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
+
+/* ==============================
+   AI PREDICTION RESULT
+   ============================== */
 
 .ai-suggestion {
-  background: rgba(209, 232, 255, 0.55);
-  border: 1px solid #9ECCFA;
-  border-radius: 12px;
-  padding: 14px;
-  margin-top: 8px;
+  animation: suggestion-enter 250ms ease-out;
 }
 
 .ai-suggestion-title {
-  color: #0B1957;
-  font-size: 14px;
+  color: var(--bb-ai-text);
+
+  font-size: 12px;
   font-weight: 500;
+
   margin: 0 0 6px;
 }
 
-.ai-suggestion-description {
-  color: #0B1957;
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 10px;
+.ai-category {
+  color: var(--bb-text);
+
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+
+  margin: 0 0 12px;
 }
 
-
-.ai-suggestion ion-button.ai-use-button {
-  --background: #0B1957;
-  --background-hover: #162B75;
-  --background-activated: #0B1957;
-
-  --color: #F8F3EA;
-  --color-hover: #F8F3EA;
-  --color-activated: #F8F3EA;
-
-  --border-radius: 8px;
-  --box-shadow: none;
+.ai-suggestion-description {
+  color: var(--bb-ai-muted);
 
   font-size: 12px;
+  line-height: 1.7;
+
+  margin: 0 0 16px;
+}
+
+/* AI Suggestion Button */
+
+.ai-suggestion ion-button.ai-use-button {
+  --background: var(--bb-ai-accent);
+  --background-hover: var(--bb-ai-hover);
+  --background-activated: var(--bb-ai-hover);
+
+  --color: var(--bb-ai-button-text);
+  --color-hover: var(--bb-ai-button-text);
+  --color-activated: var(--bb-ai-button-text);
+
+  --border-radius: var(--bb-radius-md);
+  --box-shadow: none;
+
+  min-height: 42px;
+  margin: 0;
+
+  font-family: var(--bb-font-family);
+  font-size: 13px;
   font-weight: 600;
+
+  letter-spacing: 0;
   text-transform: none;
+}
+
+.ai-suggestion ion-button.ai-use-button::part(native) {
+  color: var(--bb-ai-button-text);
+}
+
+.ai-suggestion ion-button.ai-use-button[disabled] {
+  --background: var(--bb-accent-soft);
+  --color: var(--bb-success);
+  opacity: 1;
+}
+
+.ai-suggestion ion-button.ai-use-button[disabled]::part(native) {
+  color: var(--bb-success);
+}
+
+@keyframes suggestion-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* AI Error State */
+
+.ai-error {
+  color: var(--bb-warning);
+}
+
+/* ==============================
+   VALIDATION MESSAGES
+   ============================== */
+
+ion-note {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--bb-danger);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.character-count {
+  margin-top: 8px;
+
+  color: var(--bb-text-muted);
+
+  font-size: 11px;
+  text-align: right;
+}
+
+/* ==============================
+   FORM ACTIONS
+   ============================== */
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  border-top: 1px solid var(--bb-border);
+
+  margin-top: 28px;
+  padding-top: 24px;
+}
+
+.save-button,
+.cancel-button {
+  --border-radius: var(--bb-radius-md);
+  --box-shadow: none;
+
+  min-height: 48px;
+  margin: 0;
+
+  font-family: var(--bb-font-family);
+  font-size: 14px;
+  font-weight: 600;
+
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.save-button {
+  --background: var(--bb-accent);
+  --background-hover: var(--bb-accent-hover);
+  --background-activated: var(--bb-accent-hover);
+
+  --color: var(--bb-button-text);
+}
+
+.cancel-button {
+  --background: transparent;
+  --background-hover: var(--bb-surface-hover);
+  --background-activated: var(--bb-surface-hover);
+
+  --color: var(--bb-text-muted);
+
+  --border-color: var(--bb-border);
+  --border-width: 1px;
+  --border-style: solid;
+}
+
+.cancel-button:hover {
+  --color: var(--bb-text);
+  --border-color: var(--bb-text-muted);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 768px) {
+
+  .page-container {
+    padding: 24px 18px 40px;
+  }
+
+  .page-heading h1 {
+    font-size: 26px;
+  }
+
+  ion-card-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .page-container {
+    padding: 20px 14px 36px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  ion-card-content {
+    padding: 20px;
+  }
+
+  .ai-suggestion-container {
+    padding: 14px;
+  }
+
+  .ai-category {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

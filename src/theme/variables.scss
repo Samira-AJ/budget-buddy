@@ -5,155 +5,165 @@
 
 :root {
 
-    color-scheme: dark;
+   color-scheme: dark;
 
-    /* ==============================
+   /* ==============================
        BRAND COLOURS
        ============================== */
 
-    --bb-primary: #F1F5F9;
-    --bb-accent: #10B981;
-    --bb-accent-hover: #07866B;
+   --bb-primary: #F1F5F9;
+   --bb-accent: #10B981;
+   --bb-accent-hover: #07866B;
 
-    /* Backgrounds and surfaces */
-    --bb-background: #0F172A;
-    --bb-surface: #1E293B;
-    --bb-sidebar: #090F1E;
-    --bb-secondary: #243D43;
-    --bb-surface-hover: #273449;
-    --bb-input: #111827;
-    --bb-accent-soft: #153A33;
+   /* Backgrounds and surfaces */
+   --bb-background: #0F172A;
+   --bb-surface: #1E293B;
+   --bb-sidebar: #090F1E;
+   --bb-secondary: #243D43;
+   --bb-surface-hover: #273449;
+   --bb-input: #111827;
+   --bb-accent-soft: #153A33;
 
-    /* Typography */
-    --bb-text: #F1F5F9;
-    --bb-text-muted: #94A3B8;
-    --bb-button-text: #0F172A;
+   /* Typography */
+   --bb-text: #F1F5F9;
+   --bb-text-muted: #94A3B8;
+   --bb-button-text: #0F172A;
 
-    /* Borders */
-    --bb-border: #334155;
-    --bb-border-accent: #245348;
+   /* Borders */
+   --bb-border: #334155;
+   --bb-border-accent: #245348;
 
-    /* Status colours */
-    --bb-success: #34D399;
-    --bb-warning: #FBBF24;
-    --bb-danger: #F87171;
-    --bb-info: #60A5FA;
+   /* Status colours */
+   --bb-success: #34D399;
+   --bb-warning: #FBBF24;
+   --bb-danger: #F87171;
+   --bb-info: #60A5FA;
 
-    /* Status backgrounds */
-    --bb-success-soft: #153A33;
-    --bb-warning-soft: #3D321B;
-    --bb-danger-soft: #422328;
-    --bb-info-soft: #1E3352;
+   /* Status backgrounds */
+   --bb-success-soft: #153A33;
+   --bb-warning-soft: #3D321B;
+   --bb-danger-soft: #422328;
+   --bb-info-soft: #1E3352;
 
-    /* ==============================
+   /* ==============================
        TYPOGRAPHY
        ============================== */
 
-    --bb-font-family: 'Inter', -apple-system,
-        BlinkMacSystemFont, 'Segoe UI', sans-serif;
+   --bb-font-family: 'Inter', -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-    /* ==============================
+   /* ==============================
        BORDER RADII
        ============================== */
 
-    --bb-radius-sm: 6px;
-    --bb-radius-md: 10px;
-    --bb-radius-lg: 14px;
-    --bb-radius-xl: 18px;
-    --bb-radius-full: 999px;
+   --bb-radius-sm: 6px;
+   --bb-radius-md: 10px;
+   --bb-radius-lg: 14px;
+   --bb-radius-xl: 18px;
+   --bb-radius-full: 999px;
 
-    /* ==============================
+   /* ==============================
        SHADOWS
        ============================== */
 
-    --bb-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
-    --bb-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.18);
-    --bb-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.25);
+   --bb-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+   --bb-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.18);
+   --bb-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.25);
 
-    /* ==============================
+   /* ==============================
        TRANSITIONS
        ============================== */
 
-    --bb-transition: 180ms ease;
+   --bb-transition: 180ms ease;
 
-    /* ==============================
+   /* ==============================
        LEGACY BRAND VARIABLES
 
        Temporary compatibility for
        pages using the old variables.
        ============================== */
 
-    --app-background: var(--bb-background);
-    --app-primary: var(--bb-text);
-    --app-accent: var(--bb-accent);
-    --app-light-blue: var(--bb-surface);
+   --app-background: var(--bb-background);
+   --app-primary: var(--bb-text);
+   --app-accent: var(--bb-accent);
+   --app-light-blue: var(--bb-surface);
 
-    /* ==============================
+   /* ==============================
        IONIC THEME COLOURS
        ============================== */
 
-    --ion-color-primary: #10B981;
-    --ion-color-primary-rgb: 16, 185, 129;
-    --ion-color-primary-contrast: #0F172A;
-    --ion-color-primary-contrast-rgb: 15, 23, 42;
-    --ion-color-primary-shade: #0EA372;
-    --ion-color-primary-tint: #28C08E;
+   --ion-color-primary: #10B981;
+   --ion-color-primary-rgb: 16, 185, 129;
+   --ion-color-primary-contrast: #0F172A;
+   --ion-color-primary-contrast-rgb: 15, 23, 42;
+   --ion-color-primary-shade: #0EA372;
+   --ion-color-primary-tint: #28C08E;
 
-    --ion-color-secondary: #243D43;
-    --ion-color-secondary-rgb: 36, 61, 67;
-    --ion-color-secondary-contrast: #F1F5F9;
-    --ion-color-secondary-contrast-rgb: 241, 245, 249;
-    --ion-color-secondary-shade: #20363B;
-    --ion-color-secondary-tint: #3A5056;
+   --ion-color-secondary: #243D43;
+   --ion-color-secondary-rgb: 36, 61, 67;
+   --ion-color-secondary-contrast: #F1F5F9;
+   --ion-color-secondary-contrast-rgb: 241, 245, 249;
+   --ion-color-secondary-shade: #20363B;
+   --ion-color-secondary-tint: #3A5056;
 
-    --ion-color-success: #34D399;
-    --ion-color-success-rgb: 52, 211, 153;
-    --ion-color-success-contrast: #0F172A;
-    --ion-color-success-contrast-rgb: 15, 23, 42;
-    --ion-color-success-shade: #2EBA87;
-    --ion-color-success-tint: #48D7A3;
+   --ion-color-success: #34D399;
+   --ion-color-success-rgb: 52, 211, 153;
+   --ion-color-success-contrast: #0F172A;
+   --ion-color-success-contrast-rgb: 15, 23, 42;
+   --ion-color-success-shade: #2EBA87;
+   --ion-color-success-tint: #48D7A3;
 
-    --ion-color-warning: #FBBF24;
-    --ion-color-warning-rgb: 251, 191, 36;
-    --ion-color-warning-contrast: #0F172A;
-    --ion-color-warning-contrast-rgb: 15, 23, 42;
-    --ion-color-warning-shade: #DDA820;
-    --ion-color-warning-tint: #FBC53A;
+   --ion-color-warning: #FBBF24;
+   --ion-color-warning-rgb: 251, 191, 36;
+   --ion-color-warning-contrast: #0F172A;
+   --ion-color-warning-contrast-rgb: 15, 23, 42;
+   --ion-color-warning-shade: #DDA820;
+   --ion-color-warning-tint: #FBC53A;
 
-    --ion-color-danger: #F87171;
-    --ion-color-danger-rgb: 248, 113, 113;
-    --ion-color-danger-contrast: #0F172A;
-    --ion-color-danger-contrast-rgb: 15, 23, 42;
-    --ion-color-danger-shade: #DA6363;
-    --ion-color-danger-tint: #F97F7F;
+   --ion-color-danger: #F87171;
+   --ion-color-danger-rgb: 248, 113, 113;
+   --ion-color-danger-contrast: #0F172A;
+   --ion-color-danger-contrast-rgb: 15, 23, 42;
+   --ion-color-danger-shade: #DA6363;
+   --ion-color-danger-tint: #F97F7F;
 
-    /* ==============================
+   /* ==============================
        IONIC COMPONENTS
        ============================== */
 
-    --ion-font-family: var(--bb-font-family);
+   --ion-font-family: var(--bb-font-family);
 
-    --ion-background-color: var(--bb-background);
-    --ion-background-color-rgb: 15, 23, 42;
+   --ion-background-color: var(--bb-background);
+   --ion-background-color-rgb: 15, 23, 42;
 
-    --ion-text-color: var(--bb-text);
-    --ion-text-color-rgb: 241, 245, 249;
+   --ion-text-color: var(--bb-text);
+   --ion-text-color-rgb: 241, 245, 249;
 
-    --ion-border-color: var(--bb-border);
+   --ion-border-color: var(--bb-border);
 
-    --ion-card-background: var(--bb-surface);
+   --ion-card-background: var(--bb-surface);
 
-    --ion-item-background: var(--bb-surface);
-    --ion-item-color: var(--bb-text);
+   --ion-item-background: var(--bb-surface);
+   --ion-item-color: var(--bb-text);
 
-    --ion-toolbar-background: var(--bb-background);
-    --ion-toolbar-color: var(--bb-text);
+   --ion-toolbar-background: var(--bb-background);
+   --ion-toolbar-color: var(--bb-text);
 
-    --ion-tab-bar-background: var(--bb-sidebar);
-    --ion-tab-bar-color: var(--bb-text-muted);
-    --ion-tab-bar-color-selected: var(--bb-accent);
+   --ion-tab-bar-background: var(--bb-sidebar);
+   --ion-tab-bar-color: var(--bb-text-muted);
+   --ion-tab-bar-color-selected: var(--bb-accent);
 
-    --ion-overlay-background-color: var(--bb-surface);
+   --ion-overlay-background-color: var(--bb-surface);
 
-    --ion-backdrop-color: #000000;
+   --ion-backdrop-color: #000000;
+
+   /* AI Design System */
+
+   --bb-ai-accent: #A78BFA;
+   --bb-ai-hover: #C4B5FD;
+   --bb-ai-text: #C4B5FD;
+   --bb-ai-surface: #27253F;
+   --bb-ai-border: #51436F;
+   --bb-ai-muted: #BCB9D0;
+   --bb-ai-button-text: #17132B;
 }

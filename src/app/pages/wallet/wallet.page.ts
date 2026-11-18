@@ -393,6 +393,21 @@ export class WalletPage implements OnDestroy {
     this.showAll = false;
   }
 
+  getCategoryColor(category: string): string {
+    const colors: Record<string, string> = {
+      'Food & Dining': '#FB923C',
+      'Groceries': '#34D399',
+      'Transportation': '#60A5FA',
+      'Entertainment': '#A78BFA',
+      'Education': '#22D3EE',
+      'Utilities & Bills': '#FBBF24',
+      'Shopping': '#F472B6',
+      'Health': '#FB7185',
+      'Other': '#94A3B8',
+    };
+    return colors[category] || colors['Other'];
+  }
+
   getCategoryIcon(category: string): string {
     const icons: Record<string, string> = {
       'Food & Dining': 'cart-outline',
@@ -991,10 +1006,10 @@ export class WalletPage implements OnDestroy {
                 ),
 
                 backgroundColor: activeCategories.map(
-                  category => category.color
+                  category => this.getCategoryColor(category.name)
                 ),
 
-                borderColor: '#ffffff',
+                borderColor: '#1E293B',
                 borderWidth: 3,
                 hoverOffset: 8
               }
@@ -1015,6 +1030,11 @@ export class WalletPage implements OnDestroy {
               },
 
               tooltip: {
+                backgroundColor: '#111827',
+                titleColor: '#F1F5F9',
+                bodyColor: '#F1F5F9',
+                borderColor: '#334155',
+                borderWidth: 1,
 
                 callbacks: {
 
@@ -1078,7 +1098,7 @@ export class WalletPage implements OnDestroy {
                 ),
 
                 backgroundColor: categories.map(
-                  category => category.color
+                  category => this.getCategoryColor(category.name)
                 ),
 
                 borderRadius: 7,
@@ -1103,6 +1123,11 @@ export class WalletPage implements OnDestroy {
               },
 
               tooltip: {
+                backgroundColor: '#111827',
+                titleColor: '#F1F5F9',
+                bodyColor: '#F1F5F9',
+                borderColor: '#334155',
+                borderWidth: 1,
 
                 callbacks: {
 
@@ -1125,12 +1150,12 @@ export class WalletPage implements OnDestroy {
                 beginAtZero: true,
 
                 grid: {
-                  color: 'rgba(16, 30, 93, 0.08)'
+                  color: '#334155'
                 },
 
                 ticks: {
 
-                  color: '#53658c',
+                  color: '#94A3B8',
 
                   callback: value =>
                     '$' + Number(value).toLocaleString('en-CA')
@@ -1147,7 +1172,7 @@ export class WalletPage implements OnDestroy {
 
                 ticks: {
 
-                  color: '#101e5d',
+                  color: '#F1F5F9',
 
                   font: {
                     size: 12

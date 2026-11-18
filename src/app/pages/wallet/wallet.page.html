@@ -231,7 +231,7 @@
         <div class="expense-item">
 
           <div class="expense-left">
-            <div class="category-icon">
+            <div class="category-icon" [style.--category-color]="getCategoryColor(expense.category)">
               <ion-icon [name]="getCategoryIcon(expense.category)">
               </ion-icon>
             </div>
@@ -464,7 +464,9 @@
 
         <!-- Remaining Budget -->
 
-        <div class="overview-card">
+        <div class="overview-card"
+          [class.remaining-card]="overview.remaining_budget !== null && overview.remaining_budget >= 0"
+          [class.exceeded-card]="overview.remaining_budget !== null && overview.remaining_budget < 0">
 
           <p>
             {{ overview.remaining_budget !== null
@@ -630,7 +632,7 @@
 
               <div class="spending-category-name">
 
-                <span class="category-color" [style.background]="category.color">
+                <span class="category-color" [style.background]="getCategoryColor(category.name)">
                 </span>
 
                 <span>{{ category.name }}</span>

@@ -455,6 +455,21 @@ export class BudgetForecastPage implements OnDestroy {
 
   }
 
+  getCategoryColor(category: string): string {
+    const colors: Record<string, string> = {
+      'Food & Dining': '#FB923C',
+      'Groceries': '#34D399',
+      'Transportation': '#60A5FA',
+      'Entertainment': '#A78BFA',
+      'Education': '#22D3EE',
+      'Utilities & Bills': '#FBBF24',
+      'Shopping': '#F472B6',
+      'Health': '#FB7185',
+      'Other': '#94A3B8',
+    };
+    return colors[category] || colors['Other'];
+  }
+
   getInsightIcon(type: string): string {
 
     switch (type) {
@@ -567,9 +582,9 @@ export class BudgetForecastPage implements OnDestroy {
           {
             label: 'Actual Expenses',
             data: actualData,
-            borderColor: '#101e5d',
+            borderColor: '#10B981',
             backgroundColor:
-              'rgba(16, 30, 93, 0.08)',
+              'rgba(16, 185, 129, 0.12)',
             borderWidth: 3,
             pointRadius: 4,
             tension: 0.3,
@@ -578,8 +593,8 @@ export class BudgetForecastPage implements OnDestroy {
           {
             label: 'Predicted Expenses',
             data: predictedData,
-            borderColor: '#5586D9',
-            backgroundColor: '#5586D9',
+            borderColor: '#A78BFA',
+            backgroundColor: '#A78BFA',
             borderWidth: 3,
             borderDash: [7, 5],
             pointRadius: 5,
@@ -588,7 +603,7 @@ export class BudgetForecastPage implements OnDestroy {
           {
             label: 'Budget Reference',
             data: budgetData,
-            borderColor: '#E4A44E',
+            borderColor: '#FBBF24',
             borderDash: [5, 5],
             borderWidth: 2,
             pointRadius: 0,
@@ -610,13 +625,20 @@ export class BudgetForecastPage implements OnDestroy {
         },
 
         plugins: {
+          tooltip: {
+            backgroundColor: '#111827',
+            titleColor: '#F1F5F9',
+            bodyColor: '#F1F5F9',
+            borderColor: '#334155',
+            borderWidth: 1,
+          },
 
           legend: {
             position: 'bottom',
             labels: {
               usePointStyle: true,
               padding: 20,
-              color: '#101e5d'
+              color: '#F1F5F9'
             }
           }
 
@@ -626,7 +648,9 @@ export class BudgetForecastPage implements OnDestroy {
 
           y: {
             beginAtZero: true,
+            grid: { color: '#334155' },
             ticks: {
+              color: '#94A3B8',
               callback: value => 'CA$' + value
             }
           },
@@ -634,7 +658,8 @@ export class BudgetForecastPage implements OnDestroy {
           x: {
             grid: {
               display: false
-            }
+            },
+            ticks: { color: '#94A3B8' }
           }
 
         }
@@ -683,10 +708,10 @@ export class BudgetForecastPage implements OnDestroy {
             ),
 
             backgroundColor: categories.map(
-              category => category.color
+              category => this.getCategoryColor(category.name)
             ),
 
-            borderColor: '#ffffff',
+            borderColor: '#1E293B',
             borderWidth: 3,
             hoverOffset: 8
           }
@@ -707,6 +732,11 @@ export class BudgetForecastPage implements OnDestroy {
           },
 
           tooltip: {
+            backgroundColor: '#111827',
+            titleColor: '#F1F5F9',
+            bodyColor: '#F1F5F9',
+            borderColor: '#334155',
+            borderWidth: 1,
 
             callbacks: {
 
@@ -778,7 +808,7 @@ export class BudgetForecastPage implements OnDestroy {
               category => category.current
             ),
 
-            backgroundColor: '#101e5d',
+            backgroundColor: '#10B981',
             borderRadius: 5,
             maxBarThickness: 28
           },
@@ -789,9 +819,7 @@ export class BudgetForecastPage implements OnDestroy {
               category => category.predicted
             ),
 
-            backgroundColor: categories.map(
-              category => category.color
-            ),
+            backgroundColor: '#A78BFA',
 
             borderRadius: 5,
             maxBarThickness: 28
@@ -807,12 +835,19 @@ export class BudgetForecastPage implements OnDestroy {
         indexAxis: 'y',
 
         plugins: {
+          tooltip: {
+            backgroundColor: '#111827',
+            titleColor: '#F1F5F9',
+            bodyColor: '#F1F5F9',
+            borderColor: '#334155',
+            borderWidth: 1,
+          },
 
           legend: {
             position: 'bottom',
             labels: {
               usePointStyle: true,
-              color: '#101e5d',
+              color: '#F1F5F9',
               padding: 15
             }
           }
@@ -823,7 +858,9 @@ export class BudgetForecastPage implements OnDestroy {
 
           x: {
             beginAtZero: true,
+            grid: { color: '#334155' },
             ticks: {
+              color: '#94A3B8',
               callback: value => 'CA$' + value
             }
           },
@@ -831,7 +868,8 @@ export class BudgetForecastPage implements OnDestroy {
           y: {
             grid: {
               display: false
-            }
+            },
+            ticks: { color: '#94A3B8' }
           }
 
         }

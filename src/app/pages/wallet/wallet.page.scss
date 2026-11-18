@@ -1,8 +1,8 @@
 :host {
-  --wallet-navy: #101e5d;
-  --wallet-blue: #d2e6ff;
-  --wallet-cream: #f8f4ec;
-  --wallet-text-muted: #53658c;
+  --wallet-navy: var(--bb-text);
+  --wallet-blue: var(--bb-surface);
+  --wallet-cream: var(--bb-background);
+  --wallet-text-muted: var(--bb-text-muted);
 }
 
 ion-content {
@@ -45,8 +45,8 @@ ion-toolbar {
 
 .add-expense-btn {
   --background: var(--wallet-navy);
-  --background-hover: #1a307b;
-  --color: white;
+  --background-hover: var(--bb-accent-hover);
+  --color: var(--bb-text);
   --border-radius: 12px;
   --box-shadow: none;
 
@@ -92,7 +92,7 @@ ion-toolbar {
 
 .total-card {
   background: var(--wallet-navy);
-  color: white;
+  color: var(--bb-text);
 }
 
 .count-card {
@@ -110,7 +110,7 @@ ion-toolbar {
   justify-content: center;
   flex-shrink: 0;
 
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--bb-accent-soft);
 
   ion-icon {
     font-size: 30px;
@@ -118,7 +118,7 @@ ion-toolbar {
 }
 
 .count-card .summary-icon {
-  background: #b5d5ff;
+  background: var(--bb-accent-soft);
 }
 
 /* Search and Filters */
@@ -148,7 +148,7 @@ ion-toolbar {
     outline: none;
     border-radius: 10px;
     padding: 0 18px;
-    background: white;
+    background: var(--bb-input);
     color: var(--wallet-navy);
     font-size: 15px;
   }
@@ -163,9 +163,9 @@ ion-toolbar {
     width: 100%;
     height: 54px;
     padding: 0 16px;
-    border: 1px solid #dce7f5;
+    border: 1px solid var(--bb-border);
     border-radius: 10px;
-    background: white;
+    background: var(--bb-input);
     color: var(--wallet-navy);
     font-size: 15px;
     cursor: pointer;
@@ -206,8 +206,8 @@ ion-toolbar {
 }
 
 .expense-item {
-  background: white;
-  border: 1px solid #dce6f5;
+  background: var(--bb-input);
+  border: 1px solid var(--bb-border);
   border-radius: 12px;
   padding: 18px;
 
@@ -228,7 +228,7 @@ ion-toolbar {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #d2e6ff;
+  background: var(--bb-surface);
 
   display: flex;
   justify-content: center;
@@ -373,9 +373,9 @@ ion-toolbar {
 
 .expense-menu-btn {
   --background: transparent;
-  --background-hover: #e9f2ff;
-  --background-activated: #e9f2ff;
-  --color: #101e5d;
+  --background-hover: var(--bb-surface-hover);
+  --background-activated: var(--bb-surface-hover);
+  --color: var(--bb-text);
   --border-radius: 8px;
   --box-shadow: none;
 
@@ -388,7 +388,7 @@ ion-toolbar {
   --padding-end: 8px;
 
   ion-icon {
-    color: #101e5d;
+    color: var(--bb-text);
     font-size: 24px;
     opacity: 1;
   }
@@ -410,8 +410,8 @@ ion-toolbar {
 
 .wallet-budget-btn {
   --background: var(--wallet-navy);
-  --background-hover: #1a307b;
-  --color: #ffffff;
+  --background-hover: var(--bb-accent-hover);
+  --color: var(--bb-text);
   --border-radius: 8px;
   --box-shadow: none;
 
@@ -456,7 +456,7 @@ ion-modal.budget-modal {
 }
 
 .budget-modal-content ion-input {
-  --background: #ffffff;
+  --background: var(--bb-input);
   --color: var(--wallet-navy);
   --padding-start: 14px;
   --padding-end: 14px;
@@ -473,7 +473,7 @@ ion-modal.budget-modal {
 
 .budget-modal-actions ion-button {
   --background: var(--wallet-navy);
-  --color: white;
+  --color: var(--bb-text);
   --border-radius: 8px;
   --box-shadow: none;
 
@@ -550,11 +550,11 @@ ion-modal.budget-modal {
 
 .wallet-tab.active {
   background: var(--wallet-navy);
-  color: #ffffff;
+  color: var(--bb-text);
 }
 
 .wallet-tab:not(.active):hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--bb-surface-hover);
 }
 
 .wallet-tab:focus-visible {
@@ -618,10 +618,10 @@ ion-modal.budget-modal {
 
     padding: 0 16px;
 
-    background: #ffffff;
+    background: var(--bb-input);
     color: var(--wallet-navy);
 
-    border: 1px solid #dce7f5;
+    border: 1px solid var(--bb-border);
     border-radius: 10px;
 
     font-size: 15px;
@@ -676,7 +676,7 @@ ion-modal.budget-modal {
 
 .overview-total-card {
   background: var(--wallet-navy);
-  color: #ffffff;
+  color: var(--bb-text);
 
   span {
     color: var(--wallet-blue);
@@ -684,7 +684,7 @@ ion-modal.budget-modal {
 }
 
 .over-budget {
-  color: #b83232 !important;
+  color: var(--bb-danger) !important;
 }
 
 
@@ -696,8 +696,8 @@ ion-modal.budget-modal {
   padding: 26px;
   margin-bottom: 24px;
 
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(210, 230, 255, 0.8);
+  background: var(--bb-surface);
+  border: 1px solid var(--bb-border);
   border-radius: 18px;
 
   color: var(--wallet-navy);
@@ -755,7 +755,7 @@ ion-modal.budget-modal {
 }
 
 .overview-progress-fill.progress-exceeded {
-  background: #b83232;
+  background: var(--bb-danger);
 }
 
 
@@ -871,7 +871,7 @@ ion-modal.budget-modal {
   >ion-icon {
 
     font-size: 26px;
-    color: #557fc4;
+    color: var(--bb-success);
     flex-shrink: 0;
 
   }
@@ -880,7 +880,7 @@ ion-modal.budget-modal {
 
     margin: 0 0 8px;
 
-    color: #101e5d;
+    color: var(--bb-text);
     font-size: 19px;
     font-weight: 700;
 
@@ -890,7 +890,7 @@ ion-modal.budget-modal {
 
     margin: 0;
 
-    color: #53658c;
+    color: var(--bb-text-muted);
     font-size: 13px;
     line-height: 1.5;
 
@@ -934,7 +934,7 @@ ion-modal.budget-modal {
   span {
 
     font-size: 12px;
-    color: #53658c;
+    color: var(--bb-text-muted);
 
   }
 
@@ -943,7 +943,7 @@ ion-modal.budget-modal {
     font-size: clamp(14px, 2vw, 21px);
     font-weight: 700;
 
-    color: #101e5d;
+    color: var(--bb-text);
     white-space: nowrap;
 
   }
@@ -973,7 +973,7 @@ ion-modal.budget-modal {
 
   padding: 13px 0;
 
-  border-bottom: 1px solid rgba(16, 30, 93, 0.07);
+  border-bottom: 1px solid var(--bb-border);
 
   font-size: 13px;
 
@@ -991,7 +991,7 @@ ion-modal.budget-modal {
   align-items: center;
   gap: 9px;
 
-  color: #101e5d;
+  color: var(--bb-text);
 
 }
 
@@ -1009,7 +1009,7 @@ ion-modal.budget-modal {
 
 .category-amount {
 
-  color: #101e5d;
+  color: var(--bb-text);
   font-weight: 600;
   text-align: right;
 
@@ -1017,7 +1017,7 @@ ion-modal.budget-modal {
 
 .category-percentage {
 
-  color: #53658c;
+  color: var(--bb-text-muted);
   text-align: right;
 
 }
@@ -1044,7 +1044,7 @@ ion-modal.budget-modal {
   padding: 26px;
   margin-bottom: 24px;
 
-  background: #d2e6ff;
+  background: var(--bb-surface);
   border-radius: 18px;
 
 }
@@ -1060,7 +1060,7 @@ ion-modal.budget-modal {
   >ion-icon {
 
     font-size: 28px;
-    color: #101e5d;
+    color: var(--bb-text);
     flex-shrink: 0;
 
   }
@@ -1072,7 +1072,7 @@ ion-modal.budget-modal {
     font-size: 20px;
     font-weight: 700;
 
-    color: #101e5d;
+    color: var(--bb-text);
 
   }
 
@@ -1080,7 +1080,7 @@ ion-modal.budget-modal {
 
     margin: 0;
 
-    color: #53658c;
+    color: var(--bb-text-muted);
     font-size: 14px;
     line-height: 1.5;
 
@@ -1104,7 +1104,7 @@ ion-modal.budget-modal {
 
   padding: 20px;
 
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--bb-input);
   border-radius: 13px;
 
 }
@@ -1118,10 +1118,10 @@ ion-modal.budget-modal {
   width: 44px;
   height: 44px;
 
-  background: #d2e6ff;
+  background: var(--bb-surface);
   border-radius: 12px;
 
-  color: #101e5d;
+  color: var(--bb-text);
   flex-shrink: 0;
 
   ion-icon {
@@ -1144,7 +1144,7 @@ ion-modal.budget-modal {
     font-size: 15px;
     font-weight: 700;
 
-    color: #101e5d;
+    color: var(--bb-text);
 
   }
 
@@ -1155,7 +1155,7 @@ ion-modal.budget-modal {
     font-size: 13px;
     line-height: 1.7;
 
-    color: #53658c;
+    color: var(--bb-text-muted);
 
   }
 
@@ -1163,14 +1163,14 @@ ion-modal.budget-modal {
 
 .insight-warning {
 
-  border-left: 4px solid #b83232;
+  border-left: 4px solid var(--bb-danger);
 
 }
 
 .insight-warning .monthly-insight-icon {
 
-  background: #fce7e7;
-  color: #b83232;
+  background: var(--bb-danger-soft);
+  color: var(--bb-danger);
 
 }
 
@@ -1244,3 +1244,263 @@ ion-modal.budget-modal {
 }
 
 /* Popover styling - must be global, see note below */
+/* Midnight Emerald refinements */
+.wallet-container {
+  max-width: 1320px;
+  padding-top: 32px;
+}
+
+.wallet-heading h1 {
+  font-size: 30px;
+  letter-spacing: -0.9px;
+}
+
+.wallet-heading p {
+  font-size: 14px;
+}
+
+.summary-card,
+.filter-panel,
+.history-panel,
+.overview-card,
+.overview-filters,
+.monthly-insights-panel {
+  background: var(--bb-surface);
+  border: 1px solid var(--bb-border);
+  border-radius: 16px;
+}
+
+.summary-card {
+  min-width: 0;
+  padding: 24px;
+}
+
+.summary-card>div:first-child {
+  min-width: 0;
+}
+
+.summary-card h2,
+.overview-card h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-card p,
+.summary-card span,
+.overview-card p,
+.overview-total-card span {
+  color: var(--bb-text-muted);
+}
+
+.summary-icon,
+.count-card .summary-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--bb-accent-soft);
+  color: var(--bb-success);
+}
+
+.summary-icon ion-icon {
+  font-size: 24px;
+}
+
+.add-expense-btn,
+.wallet-budget-btn,
+.budget-modal-actions ion-button {
+  --background: var(--bb-accent);
+  --background-hover: var(--bb-accent-hover);
+  --color: var(--bb-button-text);
+}
+
+.wallet-tabs {
+  background: var(--bb-input);
+  border: 1px solid var(--bb-border);
+}
+
+.wallet-tab {
+  color: var(--bb-text-muted);
+  min-width: 0;
+  font-family: inherit;
+}
+
+.wallet-tab.active {
+  background: var(--bb-accent-soft);
+  color: var(--bb-success);
+}
+
+.wallet-tab:focus-visible {
+  outline-color: var(--bb-accent);
+}
+
+.search-box {
+  background: var(--bb-input);
+  border: 1px solid var(--bb-border);
+  border-radius: 10px;
+  padding-left: 14px;
+  color: var(--bb-text-muted);
+}
+
+.search-box input {
+  background: transparent;
+  min-width: 0;
+  font-family: inherit;
+}
+
+.search-box input::placeholder {
+  color: var(--bb-text-muted);
+}
+
+.filter-row select,
+.overview-filter select {
+  color-scheme: dark;
+  font-family: inherit;
+}
+
+.search-box:focus-within,
+.filter-row select:focus-visible,
+.overview-filter select:focus-visible,
+.budget-modal-content ion-input:focus-within {
+  outline: 2px solid var(--bb-accent);
+  outline-offset: 2px;
+}
+
+.expense-item {
+  transition: background 180ms ease;
+}
+
+.expense-item:hover {
+  background: var(--bb-surface-hover, #273449);
+}
+
+.category-icon {
+  border-radius: 12px;
+  color: var(--category-color, var(--bb-success));
+  background: color-mix(in srgb, var(--category-color, #34D399) 15%, transparent);
+}
+
+.expense-menu-btn,
+.expense-menu-btn ion-icon {
+  color: var(--bb-text-muted);
+  --color: var(--bb-text-muted);
+}
+
+.view-all-btn,
+.status-message ion-spinner,
+.status-message .empty-icon {
+  color: var(--bb-success);
+  --color: var(--bb-success);
+}
+
+.status-message ion-button[fill="outline"] {
+  --background: transparent;
+  --color: var(--bb-success);
+  --border-color: var(--bb-accent);
+}
+
+.overview-card.remaining-card {
+  background: var(--bb-accent-soft);
+  border-color: var(--bb-border-accent);
+}
+
+.overview-card.remaining-card h2 {
+  color: var(--bb-success);
+}
+
+.overview-card.exceeded-card {
+  background: var(--bb-danger-soft);
+  border-color: var(--bb-danger);
+}
+
+.overview-progress-track {
+  background: var(--bb-border);
+  height: 8px;
+}
+
+.overview-progress-fill {
+  background: var(--bb-accent);
+}
+
+.overview-progress-fill.progress-exceeded {
+  background: var(--bb-danger);
+}
+
+.budget-progress-heading strong {
+  color: var(--bb-success);
+}
+
+.monthly-insight-card {
+  border: 1px solid var(--bb-border);
+}
+
+.monthly-insight-icon {
+  background: var(--bb-accent-soft);
+  color: var(--bb-success);
+}
+
+.insight-warning {
+  border-left: 4px solid var(--bb-danger);
+}
+
+.insight-warning .monthly-insight-icon {
+  background: var(--bb-danger-soft);
+  color: var(--bb-danger);
+}
+
+ion-modal.budget-modal {
+  --background: var(--bb-surface);
+}
+
+.budget-modal-content {
+  background: var(--bb-surface);
+}
+
+.budget-modal-content ion-input {
+  border: 1px solid var(--bb-border);
+  --placeholder-color: var(--bb-text-muted);
+}
+
+.budget-modal-actions {
+  flex-wrap: wrap;
+}
+
+.budget-modal-actions ion-button[fill="outline"] {
+  --background: transparent;
+  --color: var(--bb-success);
+  --border-color: var(--bb-accent);
+}
+
+@media (max-width: 700px) {
+  .wallet-container {
+    padding: 24px 14px 40px;
+  }
+
+  .summary-card {
+    padding: 20px;
+  }
+
+  .expense-left,
+  .expense-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .expense-item {
+    flex-wrap: wrap;
+  }
+
+  .expense-actions {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

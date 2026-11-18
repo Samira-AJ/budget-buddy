@@ -1,22 +1,21 @@
-
 /* =========================================
    PAGE LAYOUT
 ========================================= */
 
 ion-content {
-  --background: #f5f1e8;
+  --background: var(--bb-background);
 }
 
 ion-toolbar {
-  --background: #f5f1e8;
-  --color: #101e5d;
+  --background: var(--bb-background);
+  --color: var(--bb-text);
 }
 
 .forecast-container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 32px;
-  color: #101e5d;
+  color: var(--bb-text);
 }
 
 .page-heading {
@@ -35,7 +34,7 @@ ion-toolbar {
 
 .page-subtitle {
   font-size: 15px;
-  color: #52638a;
+  color: var(--bb-text-muted);
   margin: 0;
   line-height: 1.6;
 }
@@ -46,8 +45,8 @@ ion-toolbar {
   gap: 8px;
   padding: 10px 16px;
   border-radius: 24px;
-  background: #d2e6ff;
-  color: #101e5d;
+  background: var(--bb-ai-surface);
+  color: var(--bb-text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -58,7 +57,7 @@ ion-toolbar {
 
 .forecast-period {
   font-size: 14px;
-  color: #52638a;
+  color: var(--bb-text-muted);
   margin: 20px 0;
 }
 
@@ -70,7 +69,7 @@ ion-card {
   margin: 0;
   border-radius: 18px;
   box-shadow: none;
-  color: #101e5d;
+  color: var(--bb-text);
 }
 
 ion-card-content {
@@ -89,12 +88,12 @@ ion-card-content {
 }
 
 .prediction-card {
-  --background: #101e5d;
-  color: #ffffff;
+  --background: var(--bb-text);
+  color: var(--bb-surface);
 }
 
 .summary-card {
-  --background: #cee5fa;
+  --background: var(--bb-surface);
 }
 
 .forecast-summary-grid p {
@@ -111,15 +110,15 @@ ion-card-content {
 
 .prediction-card p,
 .prediction-card h2 {
-  color: #ffffff;
+  color: var(--bb-surface);
 }
 
 .summary-card h2 {
-  color: #101e5d;
+  color: var(--bb-text);
 }
 
 .summary-card small {
-  color: #52638a;
+  color: var(--bb-text-muted);
   font-size: 12px;
 }
 
@@ -128,7 +127,7 @@ ion-card-content {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #d2e6ff;
+  color: var(--bb-ai-surface);
 }
 
 .trend-text ion-icon {
@@ -141,7 +140,7 @@ ion-card-content {
 ========================================= */
 
 .chart-card {
-  --background: #ffffff;
+  --background: var(--bb-surface);
   margin-bottom: 24px;
 }
 
@@ -150,14 +149,14 @@ ion-card-content {
 }
 
 .section-heading h2 {
-  color: #101e5d;
+  color: var(--bb-text);
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 8px;
 }
 
 .section-heading p {
-  color: #52638a;
+  color: var(--bb-text-muted);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -202,13 +201,13 @@ ion-card-content {
 
 .donut-center span {
   display: block;
-  color: #52638a;
+  color: var(--bb-text-muted);
   font-size: 12px;
   margin-bottom: 5px;
 }
 
 .donut-center strong {
-  color: #101e5d;
+  color: var(--bb-text);
   font-size: 23px;
   font-weight: 700;
 }
@@ -243,7 +242,7 @@ ion-card-content {
 }
 
 .legend-row strong {
-  color: #101e5d;
+  color: var(--bb-text);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -251,7 +250,7 @@ ion-card-content {
 .category-percentage {
   width: 48px;
   text-align: right;
-  color: #52638a;
+  color: var(--bb-text-muted);
   flex-shrink: 0;
 }
 
@@ -270,7 +269,7 @@ ion-card-content {
 ========================================= */
 
 .insights-card {
-  --background: #cee5fa;
+  --background: var(--bb-surface);
   margin-bottom: 24px;
 }
 
@@ -282,18 +281,18 @@ ion-card-content {
 
 .insights-heading ion-icon {
   font-size: 25px;
-  color: #101e5d;
+  color: var(--bb-text);
 }
 
 .insights-heading h2 {
   font-size: 22px;
   font-weight: 700;
-  color: #101e5d;
+  color: var(--bb-text);
   margin: 0;
 }
 
 .insights-subtitle {
-  color: #52638a;
+  color: var(--bb-text-muted);
   font-size: 14px;
   margin-top: 10px;
 }
@@ -309,7 +308,7 @@ ion-card-content {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #ffffff;
+  background: var(--bb-surface);
   padding: 18px;
   border-radius: 12px;
 }
@@ -320,25 +319,25 @@ ion-card-content {
   align-items: center;
   width: 38px;
   height: 38px;
-  background: #e3eefc;
+  background: var(--bb-ai-surface);
   border-radius: 10px;
   flex-shrink: 0;
 }
 
 .insight-icon ion-icon {
   font-size: 21px;
-  color: #101e5d;
+  color: var(--bb-text);
 }
 
 .insight-item h3 {
-  color: #101e5d;
+  color: var(--bb-text);
   font-size: 14px;
   font-weight: 700;
   margin: 0 0 8px;
 }
 
 .insight-item p {
-  color: #52638a;
+  color: var(--bb-text-muted);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -352,7 +351,7 @@ ion-card-content {
   justify-content: center;
   align-items: center;
   gap: 8px;
-  color: #52638a;
+  color: var(--bb-text-muted);
   padding: 8px 0 20px;
 }
 
@@ -461,7 +460,7 @@ ion-card-content {
 }
 
 .forecast-period-row ion-button {
-  --color: #101e5d;
+  --color: var(--bb-text);
 }
 
 
@@ -471,7 +470,7 @@ ion-card-content {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #ffffff;
+  background: var(--bb-surface);
   border-radius: 14px;
   padding: 16px 20px;
   margin-bottom: 20px;
@@ -483,13 +482,13 @@ ion-card-content {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #cee5fa;
+  background: var(--bb-surface);
   border-radius: 12px;
   flex-shrink: 0;
 }
 
 .model-icon ion-icon {
-  color: #101e5d;
+  color: var(--bb-text);
   font-size: 24px;
 }
 
@@ -499,18 +498,18 @@ ion-card-content {
 
 .model-details strong {
   font-size: 15px;
-  color: #101e5d;
+  color: var(--bb-text);
 }
 
 .model-details p {
   font-size: 12px;
-  color: #52638a;
+  color: var(--bb-text-muted);
   margin: 5px 0 0;
 }
 
 .model-status {
-  background: #e3eefc;
-  color: #101e5d;
+  background: var(--bb-ai-surface);
+  color: var(--bb-text);
   font-size: 12px;
   font-weight: 600;
   padding: 8px 12px;
@@ -524,49 +523,49 @@ ion-card-content {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #e7eff9;
-  border-left: 4px solid #557fc4;
+  background: var(--bb-info-soft);
+  border-left: 4px solid var(--bb-info);
   padding: 16px 18px;
   border-radius: 10px;
   margin-bottom: 24px;
 }
 
 .forecast-notice ion-icon {
-  color: #557fc4;
+  color: var(--bb-info);
   font-size: 23px;
   flex-shrink: 0;
 }
 
 .forecast-notice p {
-  color: #52638a;
+  color: var(--bb-text-muted);
   font-size: 13px;
   line-height: 1.6;
   margin: 0;
 }
 
 .warning-notice {
-  background: #fff0e4;
-  border-left-color: #d97732;
+  background: var(--bb-warning-soft);
+  border-left-color: var(--bb-warning);
 }
 
 .warning-notice ion-icon,
 .warning-notice p {
-  color: #a45324;
+  color: var(--bb-warning);
 }
 
 
 /* Over-budget summary card */
 
 .over-budget-card {
-  --background: #fce4e4;
+  --background: var(--bb-danger-soft);
 }
 
 .over-budget-card h2 {
-  color: #b42318;
+  color: var(--bb-danger);
 }
 
 .over-budget-card small {
-  color: #9c3d35;
+  color: var(--bb-danger);
 }
 
 
@@ -577,7 +576,7 @@ ion-card-content {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  background: #ffffff;
+  background: var(--bb-surface);
   border-radius: 18px;
   padding: 60px 24px;
   margin-top: 28px;
@@ -586,25 +585,25 @@ ion-card-content {
 .state-card ion-spinner {
   width: 42px;
   height: 42px;
-  color: #101e5d;
+  color: var(--bb-text);
   margin-bottom: 20px;
 }
 
-.state-card > ion-icon {
+.state-card>ion-icon {
   font-size: 54px;
-  color: #557fc4;
+  color: var(--bb-info);
   margin-bottom: 16px;
 }
 
 .state-card h2 {
-  color: #101e5d;
+  color: var(--bb-text);
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 12px;
 }
 
 .state-card p {
-  color: #52638a;
+  color: var(--bb-text-muted);
   max-width: 480px;
   font-size: 14px;
   line-height: 1.7;
@@ -612,8 +611,8 @@ ion-card-content {
 }
 
 .state-card ion-button {
-  --background: #101e5d;
-  --color: #ffffff;
+  --background: var(--bb-text);
+  --color: var(--bb-surface);
   --border-radius: 10px;
   margin-top: 20px;
 }
@@ -628,12 +627,12 @@ ion-card-content {
   justify-content: center;
   text-align: center;
   min-height: 250px;
-  color: #52638a;
+  color: var(--bb-text-muted);
 }
 
 .empty-chart ion-icon {
   font-size: 45px;
-  color: #91a0b5;
+  color: var(--bb-text-muted);
   margin-bottom: 14px;
 }
 
@@ -647,7 +646,7 @@ ion-card-content {
 
 .chart-note {
   font-size: 12px;
-  color: #52638a;
+  color: var(--bb-text-muted);
   line-height: 1.6;
   margin-top: 16px;
 }
@@ -661,15 +660,15 @@ ion-card-content {
 }
 
 .warning-insight {
-  background: #fff0e4;
+  background: var(--bb-warning-soft);
 }
 
 .warning-insight .insight-icon {
-  background: #fbdac2;
+  background: var(--bb-warning-soft);
 }
 
 .warning-insight .insight-icon ion-icon {
-  color: #b45d2c;
+  color: var(--bb-warning);
 }
 
 
@@ -702,9 +701,142 @@ ion-card-content {
 }
 
 .forecast-period-row ion-button {
-  --background: #101e5d;
-  --color: #ffffff;
+  --background: var(--bb-text);
+  --color: var(--bb-surface);
   --border-radius: 10px;
-  --background-hover: #263775;
-  --background-activated: #263775;
+  --background-hover: var(--bb-accent-hover);
+  --background-activated: var(--bb-accent-hover);
+}
+
+/* Midnight Emerald refinements */
+ion-card {
+  --color: var(--bb-text);
+  border: 1px solid var(--bb-border);
+}
+
+.page-heading h1 {
+  font-weight: 700;
+  letter-spacing: -.8px;
+}
+
+.ai-label {
+  color: var(--bb-ai-text);
+  border: 1px solid var(--bb-ai-border);
+}
+
+.prediction-card {
+  --background: var(--bb-ai-surface);
+  border-color: var(--bb-ai-border);
+}
+
+.prediction-card p,
+.trend-text {
+  color: var(--bb-ai-text);
+}
+
+.prediction-card h2 {
+  color: var(--bb-text);
+}
+
+.forecast-summary-grid h2 {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.forecast-summary-grid p {
+  color: var(--bb-text-muted);
+}
+
+.prediction-card p {
+  color: var(--bb-ai-text);
+}
+
+.within-budget-card {
+  --background: var(--bb-accent-soft);
+  border-color: var(--bb-border-accent);
+}
+
+.within-budget-card h2 {
+  color: var(--bb-success);
+}
+
+.over-budget-card {
+  border-color: var(--bb-danger);
+}
+
+.model-information,
+.state-card {
+  border: 1px solid var(--bb-border);
+}
+
+.model-icon,
+.model-status {
+  background: var(--bb-ai-surface);
+  color: var(--bb-ai-text);
+}
+
+.model-icon ion-icon,
+.insights-heading ion-icon,
+.insight-icon ion-icon {
+  color: var(--bb-ai-accent);
+}
+
+.insight-item {
+  background: var(--bb-input);
+  border: 1px solid var(--bb-border);
+  min-width: 0;
+}
+
+.insight-item>div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.warning-insight {
+  background: var(--bb-warning-soft);
+  border-color: var(--bb-warning);
+}
+
+.warning-insight .insight-icon ion-icon {
+  color: var(--bb-warning);
+}
+
+.state-card ion-spinner {
+  color: var(--bb-ai-accent);
+}
+
+.error-state>ion-icon {
+  color: var(--bb-danger);
+}
+
+.state-card ion-button,
+.forecast-period-row ion-button {
+  --background: var(--bb-accent);
+  --color: var(--bb-button-text);
+  --background-hover: var(--bb-accent-hover);
+  --background-activated: var(--bb-accent-hover);
+}
+
+.category-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.category-grid>ion-card {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .model-details {
+    min-width: 0;
+  }
+
+  .legend-row {
+    gap: 6px;
+  }
 }
