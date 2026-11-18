@@ -15,6 +15,7 @@ from db import get_db_connection
 
 CATEGORIES = [
     "Food & Dining",
+    "Groceries",
     "Transportation",
     "Entertainment",
     "Education",
@@ -26,6 +27,7 @@ CATEGORIES = [
 
 CATEGORY_COLORS = {
     "Food & Dining": "#557FC4",
+    "Groceries": "#8ABF78",
     "Transportation": "#E4A44E",
     "Entertainment": "#9876C9",
     "Education": "#65B8CF",

@@ -1,4 +1,3 @@
-
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
@@ -18,20 +17,48 @@
         <p>Track and manage your expenses.</p>
       </div>
 
-      <ion-button
-        class="add-expense-btn"
-        (click)="goToAddExpense()">
-        <ion-icon
-          slot="start"
-          name="add-outline">
+      <ion-button class="add-expense-btn" (click)="goToAddExpense()">
+        <ion-icon slot="start" name="add-outline">
         </ion-icon>
         Add Expense
       </ion-button>
     </div>
 
+
+    <!-- ==================================== -->
+    <!-- WALLET NAVIGATION TABS               -->
+    <!-- ==================================== -->
+
+    <div class="wallet-tabs">
+
+      <button type="button" class="wallet-tab" [class.active]="activeTab === 'transactions'"
+        [attr.aria-pressed]="activeTab === 'transactions'" (click)="switchTab('transactions')">
+
+        <ion-icon name="receipt-outline"></ion-icon>
+
+        Transactions
+
+      </button>
+
+      <button type="button" class="wallet-tab" [class.active]="activeTab === 'overview'"
+        [attr.aria-pressed]="activeTab === 'overview'" (click)="switchTab('overview')">
+
+        <ion-icon name="wallet-outline"></ion-icon>
+
+        Spending Overview
+
+      </button>
+
+    </div>
+
+
+    @if (activeTab === 'transactions') {
+
     <!-- Summary Cards -->
     <div class="summary-grid">
 
+
+      <!-- Monthly Budget Card -->
       <div class="summary-card total-card">
         <div>
           <p>Total Expenses</p>
@@ -45,7 +72,61 @@
           <ion-icon name="wallet-outline"></ion-icon>
         </div>
       </div>
+      <div class="summary-card budget-card">
 
+        <div class="budget-card-content">
+
+          <p>Monthly Budget</p>
+
+          @if (isLoadingBudget) {
+
+          <h2>Loading...</h2>
+
+          } @else if (budgetError) {
+
+          <span>{{ budgetError }}</span>
+
+          } @else if (monthlyBudget !== null) {
+
+          <h2>
+            {{ monthlyBudget | currency:'CAD':'symbol':'1.2-2' }}
+          </h2>
+
+          } @else {
+
+          <h2>Not Set</h2>
+
+          }
+
+          @if (budgetError) {
+
+          <ion-button class="wallet-budget-btn" size="small" [disabled]="isLoadingBudget" (click)="loadMonthlyBudget()">
+
+            Try Again
+
+          </ion-button>
+
+          } @else {
+
+          <ion-button class="wallet-budget-btn" size="small" [disabled]="isLoadingBudget || isSavingBudget"
+            (click)="openBudgetModal()">
+
+            <ion-icon slot="start" [name]="monthlyBudget === null
+            ? 'add-outline'
+            : 'create-outline'">
+            </ion-icon>
+
+            {{ monthlyBudget === null
+            ? 'Set Budget'
+            : 'Edit Budget' }}
+
+          </ion-button>
+
+          }
+
+        </div>
+
+      </div>
       <div class="summary-card count-card">
         <div>
           <p>Transactions</p>
@@ -58,6 +139,8 @@
         </div>
       </div>
 
+
+
     </div>
 
     <!-- Search and Filters -->
@@ -66,35 +149,25 @@
       <div class="search-box">
         <ion-icon name="search-outline"></ion-icon>
 
-        <input
-          type="text"
-          placeholder="Search expenses..."
-          aria-label="Search expenses"
-          [(ngModel)]="searchTerm"
+        <input type="text" placeholder="Search expenses..." aria-label="Search expenses" [(ngModel)]="searchTerm"
           (ngModelChange)="resetList()">
       </div>
 
       <div class="filter-row">
 
-        <select
-          aria-label="Filter by category"
-          [(ngModel)]="selectedCategory"
-          (ngModelChange)="resetList()">
+        <select aria-label="Filter by category" [(ngModel)]="selectedCategory" (ngModelChange)="resetList()">
           @for (category of categories; track category) {
-            <option [value]="category">
-              {{ category }}
-            </option>
+          <option [value]="category">
+            {{ category }}
+          </option>
           }
         </select>
 
-        <select
-          aria-label="Filter by date"
-          [(ngModel)]="selectedPeriod"
-          (ngModelChange)="resetList()">
+        <select aria-label="Filter by date" [(ngModel)]="selectedPeriod" (ngModelChange)="resetList()">
           @for (period of periods; track period) {
-            <option [value]="period">
-              {{ period }}
-            </option>
+          <option [value]="period">
+            {{ period }}
+          </option>
           }
         </select>
 
@@ -108,162 +181,635 @@
         <h2>Expense History</h2>
 
         @if (!isLoading && !errorMessage) {
-          <span>
-            Showing {{ visibleExpenses.length }}
-            of {{ filteredExpenses.length }} expenses
-          </span>
+        <span>
+          Showing {{ visibleExpenses.length }}
+          of {{ filteredExpenses.length }} expenses
+        </span>
         }
       </div>
 
       <!-- Loading -->
       @if (isLoading) {
-        <div class="status-message">
-          <ion-spinner name="crescent"></ion-spinner>
-          <p>Loading expenses...</p>
-        </div>
+      <div class="status-message">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Loading expenses...</p>
+      </div>
       }
 
       <!-- Error -->
       @else if (errorMessage) {
-        <div class="status-message">
-          <p>{{ errorMessage }}</p>
+      <div class="status-message">
+        <p>{{ errorMessage }}</p>
 
-          <ion-button
-            fill="outline"
-            (click)="loadExpenses()">
-            <ion-icon
-              slot="start"
-              name="refresh-outline">
-            </ion-icon>
-            Try Again
-          </ion-button>
-        </div>
+        <ion-button fill="outline" (click)="loadExpenses()">
+          <ion-icon slot="start" name="refresh-outline">
+          </ion-icon>
+          Try Again
+        </ion-button>
+      </div>
       }
 
       <!-- Empty State -->
       @else if (filteredExpenses.length === 0) {
-        <div class="status-message">
-          <ion-icon
-            name="receipt-outline"
-            class="empty-icon">
-          </ion-icon>
+      <div class="status-message">
+        <ion-icon name="receipt-outline" class="empty-icon">
+        </ion-icon>
 
-          <h3>No expenses found</h3>
+        <h3>No expenses found</h3>
 
-          <p>
-            Try changing your filters or add a new expense.
-          </p>
-        </div>
+        <p>
+          Try changing your filters or add a new expense.
+        </p>
+      </div>
       }
 
       <!-- Expense Records -->
       @else {
-        <div class="expense-list">
+      <div class="expense-list">
 
-          @for (expense of visibleExpenses; track expense.id) {
-            <div class="expense-item">
+        @for (expense of visibleExpenses; track expense.id) {
+        <div class="expense-item">
 
-              <div class="expense-left">
-                <div class="category-icon">
-                  <ion-icon
-                    [name]="getCategoryIcon(expense.category)">
-                  </ion-icon>
-                </div>
-
-                <div class="expense-details">
-                  <h3>{{ expense.expense_name }}</h3>
-                  <p>{{ expense.category }}</p>
-                </div>
-              </div>
-
-              
-        
-          
-<div class="expense-actions">
-
-  <div class="expense-right">
-    <strong>
-      -{{ expense.amount | currency:'CAD':'symbol':'1.2-2' }}
-    </strong>
-
-    <span>
-      {{ formatDate(expense.expense_date) }}
-    </span>
-  </div>
-
-  <!-- Three-dot menu button -->
-  <ion-button
-    [id]="'expense-options-' + expense.id"
-    fill="clear"
-    class="expense-menu-btn"
-    [attr.aria-label]="'Options for ' + expense.expense_name">
-
-    <ion-icon
-      slot="icon-only"
-      name="ellipsis-vertical-outline">
-    </ion-icon>
-
-  </ion-button>
-
-  <!-- Popover menu -->
-  <ion-popover
-    [trigger]="'expense-options-' + expense.id"
-    triggerAction="click"
-    side="bottom"
-    alignment="end"
-    [dismissOnSelect]="true"
-    cssClass="expense-popover">
-
-    <ng-template>
-      <ion-list lines="none">
-
-        <ion-item
-          button
-          (click)="editExpense(expense)">
-          <ion-icon
-            name="create-outline"
-            slot="start">
-          </ion-icon>
-          <ion-label>Edit Expense</ion-label>
-        </ion-item>
-
-        <ion-item
-          button
-          (click)="deleteExpense(expense)">
-          <ion-icon
-            name="trash-outline"
-            slot="start">
-          </ion-icon>
-          <ion-label>Delete Expense</ion-label>
-        </ion-item>
-
-      </ion-list>
-    </ng-template>
-
-  </ion-popover>
-
-</div>
-
-
-
+          <div class="expense-left">
+            <div class="category-icon">
+              <ion-icon [name]="getCategoryIcon(expense.category)">
+              </ion-icon>
             </div>
-          }
+
+            <div class="expense-details">
+              <h3>{{ expense.expense_name }}</h3>
+              <p>{{ expense.category }}</p>
+            </div>
+          </div>
+
+
+
+
+          <div class="expense-actions">
+
+            <div class="expense-right">
+              <strong>
+                -{{ expense.amount | currency:'CAD':'symbol':'1.2-2' }}
+              </strong>
+
+              <span>
+                {{ formatDate(expense.expense_date) }}
+              </span>
+            </div>
+
+            <!-- Three-dot menu button -->
+            <ion-button [id]="'expense-options-' + expense.id" fill="clear" class="expense-menu-btn"
+              [attr.aria-label]="'Options for ' + expense.expense_name">
+
+              <ion-icon slot="icon-only" name="ellipsis-vertical-outline">
+              </ion-icon>
+
+            </ion-button>
+
+            <!-- Popover menu -->
+            <ion-popover [trigger]="'expense-options-' + expense.id" triggerAction="click" side="bottom" alignment="end"
+              [dismissOnSelect]="true" cssClass="expense-popover">
+
+              <ng-template>
+                <ion-list lines="none">
+
+                  <ion-item button (click)="editExpense(expense)">
+                    <ion-icon name="create-outline" slot="start">
+                    </ion-icon>
+                    <ion-label>Edit Expense</ion-label>
+                  </ion-item>
+
+                  <ion-item button (click)="deleteExpense(expense)">
+                    <ion-icon name="trash-outline" slot="start">
+                    </ion-icon>
+                    <ion-label>Delete Expense</ion-label>
+                  </ion-item>
+
+                </ion-list>
+              </ng-template>
+
+            </ion-popover>
+
+          </div>
+
+
 
         </div>
-
-        @if (filteredExpenses.length > 5) {
-          <ion-button
-            fill="clear"
-            class="view-all-btn"
-            (click)="showAll = !showAll">
-
-            {{ showAll ? 'Show Less' : 'View All Expenses' }}
-
-          </ion-button>
         }
+
+      </div>
+
+      @if (filteredExpenses.length > 5) {
+      <ion-button fill="clear" class="view-all-btn" (click)="showAll = !showAll">
+
+        {{ showAll ? 'Show Less' : 'View All Expenses' }}
+
+      </ion-button>
+      }
       }
 
     </div>
 
+
+    } @else {
+
+    <!-- ==================================== -->
+    <!-- MONTHLY SPENDING OVERVIEW            -->
+    <!-- ==================================== -->
+
+    <section class="spending-overview">
+
+      <div class="overview-heading">
+
+        <h2>Monthly Spending Overview</h2>
+
+        <p>
+          Understand where your money goes each month.
+        </p>
+
+      </div>
+
+
+      <!-- Month and Year Filters -->
+
+      <div class="overview-filters">
+
+        <div class="overview-filter">
+
+          <label for="overview-month">Month</label>
+
+          <select id="overview-month" [(ngModel)]="selectedOverviewMonth" (ngModelChange)="onOverviewPeriodChange()">
+
+            @for (month of availableOverviewMonths;
+            track month.value) {
+
+            <option [ngValue]="month.value">
+
+              {{ month.label }}
+
+            </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <div class="overview-filter">
+
+          <label for="overview-year">Year</label>
+
+          <select id="overview-year" [(ngModel)]="selectedOverviewYear" (ngModelChange)="onOverviewPeriodChange()">
+
+            @for (year of overviewYears; track year) {
+
+            <option [ngValue]="year">
+
+              {{ year }}
+
+            </option>
+
+            }
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- Loading State -->
+
+      @if (isLoadingOverview) {
+
+      <div class="overview-panel status-message">
+
+        <ion-spinner name="crescent"></ion-spinner>
+
+        <p>Loading spending overview...</p>
+
+      </div>
+
+      }
+
+
+      <!-- Error State -->
+
+      @else if (overviewError) {
+
+      <div class="overview-panel status-message">
+
+        <p>{{ overviewError }}</p>
+
+        <ion-button (click)="loadSpendingOverview()">
+
+          <ion-icon slot="start" name="refresh-outline">
+          </ion-icon>
+
+          Try Again
+
+        </ion-button>
+
+      </div>
+
+      }
+
+
+      <!-- Monthly Financial Information -->
+
+      @else if (spendingOverview; as overview) {
+
+      <div class="overview-summary-grid">
+
+
+        <!-- Total Expenses -->
+
+        <div class="overview-card overview-total-card">
+
+          <p>Total Expenses</p>
+
+          <h2>
+            {{ overview.total_expenses
+            | currency:'CAD':'symbol':'1.2-2' }}
+          </h2>
+
+          <span>{{ overview.month_label }}</span>
+
+        </div>
+
+
+        <!-- Monthly Budget -->
+
+        <div class="overview-card">
+
+          <p>Monthly Budget</p>
+
+          @if (overview.monthly_budget !== null) {
+
+          <h2>
+            {{ overview.monthly_budget
+            | currency:'CAD':'symbol':'1.2-2' }}
+          </h2>
+
+          } @else {
+
+          <h2>Not Set</h2>
+
+          }
+
+          <span>{{ overview.month_label }}</span>
+
+        </div>
+
+
+        <!-- Remaining Budget -->
+
+        <div class="overview-card">
+
+          <p>
+            {{ overview.remaining_budget !== null
+            && overview.remaining_budget < 0 ? 'Budget Exceeded' : 'Remaining Budget' }} </p>
+
+              @if (overview.remaining_budget !== null) {
+
+              <h2 [class.over-budget]="overview.remaining_budget < 0">
+
+                {{ (overview.remaining_budget < 0 ? -overview.remaining_budget : overview.remaining_budget) |
+                  currency:'CAD':'symbol':'1.2-2' }} </h2>
+
+                  } @else {
+
+                  <h2>Not Available</h2>
+
+                  }
+
+                  <span>{{ overview.month_label }}</span>
+
+        </div>
+
+
+        <!-- Transaction Count -->
+
+        <div class="overview-card">
+
+          <p>Transactions</p>
+
+          <h2>{{ overview.transaction_count }}</h2>
+
+          <span>{{ overview.month_label }}</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Monthly Budget Progress -->
+
+      @if (overview.budget_usage !== null) {
+
+      <div class="overview-panel">
+
+        <div class="budget-progress-heading">
+
+          <h3>Monthly Budget Usage</h3>
+
+          <strong [class.over-budget]="overview.budget_usage > 100">
+
+            {{ overview.budget_usage }}%
+
+          </strong>
+
+        </div>
+
+        <div class="overview-progress-track" role="progressbar" aria-label="Monthly budget usage" aria-valuemin="0"
+          aria-valuemax="100" [attr.aria-valuenow]="overviewBudgetProgress"
+          [attr.aria-valuetext]="overview.budget_usage + '% of budget used'">
+
+          <div class="overview-progress-fill" [class.progress-exceeded]="overview.budget_usage > 100"
+            [style.width.%]="overviewBudgetProgress">
+
+          </div>
+
+        </div>
+
+        <p class="overview-muted">
+
+          {{ overview.total_expenses
+          | currency:'CAD':'symbol':'1.2-2' }}
+
+          spent of
+
+          {{ overview.monthly_budget
+          | currency:'CAD':'symbol':'1.2-2' }}
+
+        </p>
+
+      </div>
+
+      }
+
+
+      <!-- Empty Expense State -->
+
+      @if (overview.transaction_count === 0) {
+
+      <div class="overview-panel status-message">
+
+        <ion-icon name="receipt-outline" class="empty-icon">
+        </ion-icon>
+
+        <h3>No expenses recorded</h3>
+
+        <p>
+          There are no recorded expenses for
+          {{ overview.month_label }}.
+        </p>
+
+      </div>
+
+
+      } @else {
+
+      <!-- ==================================== -->
+      <!-- SPENDING OVERVIEW CHARTS             -->
+      <!-- ==================================== -->
+
+      <div class="overview-charts-grid">
+
+        <!-- Spending Distribution -->
+
+        <div class="overview-panel spending-chart-panel">
+
+          <div class="overview-chart-heading">
+
+            <ion-icon name="pie-chart-outline">
+            </ion-icon>
+
+            <div>
+
+              <h3>Spending by Category</h3>
+
+              <p>
+                Distribution of your monthly expenses
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- Doughnut Chart -->
+
+          <div class="spending-doughnut-container">
+
+            <canvas id="walletSpendingDoughnut" role="img" aria-label="Monthly spending distribution by category">
+            </canvas>
+
+            <div class="doughnut-center">
+
+              <span>Total Spending</span>
+
+              <strong>
+
+                {{ overview.total_expenses
+                | currency:'CAD':'symbol':'1.2-2' }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+          <!-- Category Breakdown Legend -->
+
+          <div class="spending-category-list">
+
+            @for (category of overview.categories;
+            track category.name) {
+
+            <div class="spending-category-row">
+
+              <div class="spending-category-name">
+
+                <span class="category-color" [style.background]="category.color">
+                </span>
+
+                <span>{{ category.name }}</span>
+
+              </div>
+
+              <strong class="category-amount">
+
+                {{ category.amount
+                | currency:'CAD':'symbol':'1.2-2' }}
+
+              </strong>
+
+              <span class="category-percentage">
+
+                {{ category.percentage }}%
+
+              </span>
+
+            </div>
+
+            }
+
+          </div>
+
+        </div>
+
+        <!-- Monthly Expense Bar Chart -->
+
+        <div class="overview-panel spending-chart-panel">
+
+          <div class="overview-chart-heading">
+
+            <ion-icon name="analytics-outline">
+            </ion-icon>
+
+            <div>
+
+              <h3>Monthly Expense Breakdown</h3>
+
+              <p>
+                Actual spending across all categories
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="spending-bar-container">
+
+            <canvas id="walletSpendingBar" role="img" aria-label="Monthly expense amounts by category">
+            </canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      }
+
+      <!-- ====================================== -->
+      <!-- MONTHLY SPENDING INSIGHTS              -->
+      <!-- ====================================== -->
+
+      @if (overview.insights.length > 0) {
+
+      <div class="monthly-insights-panel">
+
+        <div class="monthly-insights-heading">
+
+          <ion-icon name="bulb-outline"></ion-icon>
+
+          <div>
+
+            <h3>Monthly Spending Insights</h3>
+
+            <p>
+              Understand your spending habits for
+              {{ overview.month_label }}.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="monthly-insights-grid">
+
+          @for (insight of overview.insights;
+          track insight.type) {
+
+          <div class="monthly-insight-card" [class.insight-warning]="insight.type === 'over_budget'">
+
+            <div class="monthly-insight-icon">
+
+              <ion-icon [name]="getOverviewInsightIcon(insight.type)">
+              </ion-icon>
+
+            </div>
+
+            <div class="monthly-insight-content">
+
+              <h4>{{ insight.title }}</h4>
+
+              <p>{{ insight.message }}</p>
+
+            </div>
+
+          </div>
+
+          }
+
+        </div>
+
+      </div>
+
+      }
+
+      }
+
+    </section>
+
+    }
+
   </div>
+
+
+  <!-- ===================================== -->
+  <!-- SET / EDIT MONTHLY BUDGET MODAL       -->
+  <!-- ===================================== -->
+
+  <ion-modal [isOpen]="isBudgetModalOpen" [canDismiss]="!isSavingBudget" (didDismiss)="closeBudgetModal()"
+    cssClass="budget-modal">
+
+    <ng-template>
+
+      <div class="budget-modal-content">
+
+        <h2>
+          {{ monthlyBudget === null
+          ? 'Set Monthly Budget'
+          : 'Edit Monthly Budget' }}
+        </h2>
+
+        <p>
+          Set your spending limit for
+          {{ currentMonthLabel }}.
+        </p>
+
+        <!-- Budget Amount Input -->
+
+        <ion-input label="Budget Amount (CAD)" labelPlacement="stacked" type="number" min="0.01" step="0.01"
+          placeholder="e.g. 1000.00" [(ngModel)]="budgetInput">
+        </ion-input>
+
+        <!-- Modal Buttons -->
+
+        <div class="budget-modal-actions">
+
+          <ion-button fill="outline" [disabled]="isSavingBudget" (click)="closeBudgetModal()">
+
+            Cancel
+
+          </ion-button>
+
+          <ion-button [disabled]="isSavingBudget" (click)="saveMonthlyBudget()">
+
+            {{ isSavingBudget
+            ? 'Saving...'
+            : 'Save Budget' }}
+
+          </ion-button>
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+  </ion-modal>
+
 </ion-content>

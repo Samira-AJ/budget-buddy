@@ -1,4 +1,3 @@
-
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
@@ -26,12 +25,8 @@
 
     <!-- Notification Filters -->
     <div class="filter-container">
-      <ion-button
-        *ngFor="let filter of filters"
-        class="filter-button"
-        [class.active]="activeFilter === filter.value"
-        [fill]="activeFilter === filter.value ? 'solid' : 'outline'"
-        (click)="setFilter(filter.value)">
+      <ion-button *ngFor="let filter of filters" class="filter-button" [class.active]="activeFilter === filter.value"
+        [fill]="activeFilter === filter.value ? 'solid' : 'outline'" (click)="setFilter(filter.value)">
         {{ filter.label }}
       </ion-button>
     </div>
@@ -40,15 +35,10 @@
     <div class="section-heading">
       <h2>Recent Notifications</h2>
 
-      <ion-button
-        fill="clear"
-        class="mark-all-button"
-        [disabled]="unreadCount === 0"
+      <ion-button fill="clear" class="mark-all-button" [disabled]="unreadCount === 0 || isLoading || isUpdating"
         (click)="markAllAsRead()">
 
-        <ion-icon
-          slot="start"
-          name="checkmark-done-outline">
+        <ion-icon slot="start" name="checkmark-done-outline">
         </ion-icon>
 
         Mark All as Read
@@ -58,22 +48,39 @@
     <!-- Notification List -->
     <div class="notifications-list">
 
-      <div
-        class="notification-card"
-        *ngFor="let notification of filteredNotifications; trackBy: trackById"
-        [class.unread]="!notification.isRead"
-        [class.read]="notification.isRead"
-        (click)="markAsRead(notification)"
-        (keydown.enter)="markAsRead(notification)"
-        (keydown.space)="$event.preventDefault(); markAsRead(notification)"
-        role="button"
-        tabindex="0"
+      <!-- Loading State -->
+      <div class="loading-state" *ngIf="isLoading">
+
+        <ion-spinner name="crescent"></ion-spinner>
+
+        <p>Loading your notifications...</p>
+
+      </div>
+
+      <!-- Error State -->
+      <div class="notification-error" *ngIf="errorMessage">
+
+        <ion-icon name="warning-outline"></ion-icon>
+
+        <p>{{ errorMessage }}</p>
+
+        <ion-button size="small" fill="outline" [disabled]="isUpdating || isLoading" (click)="loadNotifications()">
+
+          Try Again
+
+        </ion-button>
+
+      </div>
+
+
+      <div class="notification-card" *ngFor="let notification of filteredNotifications; trackBy: trackById"
+        [class.unread]="!notification.isRead" [class.read]="notification.isRead" (click)="markAsRead(notification)"
+        (keydown.enter)="markAsRead(notification)" (keydown.space)="$event.preventDefault(); markAsRead(notification)"
+        role="button" tabindex="0"
         [attr.aria-label]="notification.title + ', ' + notification.message + ', ' + (notification.isRead ? 'read' : 'unread')">
 
         <!-- Icon -->
-        <div
-          class="notification-icon"
-          [ngClass]="notification.type">
+        <div class="notification-icon" [ngClass]="notification.type">
 
           <ion-icon [name]="notification.icon"></ion-icon>
         </div>
@@ -84,9 +91,7 @@
           <div class="notification-title-row">
             <h3>{{ notification.title }}</h3>
 
-            <span
-              class="unread-dot"
-              *ngIf="!notification.isRead">
+            <span class="unread-dot" *ngIf="!notification.isRead">
             </span>
           </div>
 
@@ -103,10 +108,7 @@
       </div>
 
       <!-- Empty State -->
-      <div
-        class="empty-state"
-        *ngIf="filteredNotifications.length === 0">
-
+      <div class="empty-state" *ngIf="!isLoading && !errorMessage && filteredNotifications.length === 0">
         <ion-icon name="notifications-outline"></ion-icon>
 
         <h3>No notifications found</h3>

@@ -1,4 +1,3 @@
-
 :host {
   --wallet-navy: #101e5d;
   --wallet-blue: #d2e6ff;
@@ -60,7 +59,7 @@ ion-toolbar {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 24px;
 }
@@ -395,6 +394,853 @@ ion-toolbar {
   }
 }
 
+
+/* =========================================
+   MONTHLY BUDGET CARD
+========================================= */
+
+.budget-card {
+  background: var(--wallet-blue);
+  color: var(--wallet-navy);
+}
+
+.budget-card-content {
+  width: 100%;
+}
+
+.wallet-budget-btn {
+  --background: var(--wallet-navy);
+  --background-hover: #1a307b;
+  --color: #ffffff;
+  --border-radius: 8px;
+  --box-shadow: none;
+
+  margin: 4px 0 0;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: none;
+}
+
+
+/* =========================================
+   MONTHLY BUDGET MODAL
+========================================= */
+
+ion-modal.budget-modal {
+  --width: 440px;
+  --max-width: 92%;
+  --height: 320px;
+  --border-radius: 18px;
+  --background: var(--wallet-cream);
+}
+
+.budget-modal-content {
+  padding: 28px;
+  background: var(--wallet-cream);
+  color: var(--wallet-navy);
+  height: 100%;
+  overflow-y: auto;
+}
+
+.budget-modal-content h2 {
+  margin-top: 0;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.budget-modal-content p {
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: var(--wallet-text-muted);
+}
+
+.budget-modal-content ion-input {
+  --background: #ffffff;
+  --color: var(--wallet-navy);
+  --padding-start: 14px;
+  --padding-end: 14px;
+
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.budget-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.budget-modal-actions ion-button {
+  --background: var(--wallet-navy);
+  --color: white;
+  --border-radius: 8px;
+  --box-shadow: none;
+
+  text-transform: none;
+  font-weight: 600;
+}
+
+.budget-modal-actions ion-button[fill="outline"] {
+  --background: transparent;
+  --color: var(--wallet-navy);
+  --border-color: var(--wallet-navy);
+}
+
+
+/* =========================================
+   RESPONSIVE SUMMARY CARDS
+========================================= */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .budget-card {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* =========================================
+   WALLET NAVIGATION TABS
+========================================= */
+
+.wallet-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 30px;
+
+  background: var(--wallet-blue);
+  border-radius: 14px;
+}
+
+.wallet-tab {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 12px;
+
+  background: transparent;
+  color: var(--wallet-navy);
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wallet-tab ion-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.wallet-tab.active {
+  background: var(--wallet-navy);
+  color: #ffffff;
+}
+
+.wallet-tab:not(.active):hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.wallet-tab:focus-visible {
+  outline: 2px solid var(--wallet-navy);
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   SPENDING OVERVIEW HEADING
+========================================= */
+
+.overview-heading {
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--wallet-navy);
+  }
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--wallet-text-muted);
+  }
+}
+
+
+/* =========================================
+   MONTH AND YEAR FILTERS
+========================================= */
+
+.overview-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  padding: 24px;
+  margin-bottom: 24px;
+
+  background: var(--wallet-blue);
+  border-radius: 18px;
+}
+
+.overview-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wallet-navy);
+  }
+
+  select {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 16px;
+
+    background: #ffffff;
+    color: var(--wallet-navy);
+
+    border: 1px solid #dce7f5;
+    border-radius: 10px;
+
+    font-size: 15px;
+    cursor: pointer;
+  }
+}
+
+
+/* =========================================
+   MONTHLY OVERVIEW SUMMARY CARDS
+========================================= */
+
+.overview-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  margin-bottom: 24px;
+}
+
+.overview-card {
+  min-width: 0;
+  min-height: 150px;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: var(--wallet-blue);
+  color: var(--wallet-navy);
+
+  border-radius: 18px;
+
+  p {
+    margin: 0 0 14px;
+    font-size: 14px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--wallet-text-muted);
+  }
+}
+
+.overview-total-card {
+  background: var(--wallet-navy);
+  color: #ffffff;
+
+  span {
+    color: var(--wallet-blue);
+  }
+}
+
+.over-budget {
+  color: #b83232 !important;
+}
+
+
+/* =========================================
+   OVERVIEW PANELS
+========================================= */
+
+.overview-panel {
+  padding: 26px;
+  margin-bottom: 24px;
+
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(210, 230, 255, 0.8);
+  border-radius: 18px;
+
+  color: var(--wallet-navy);
+
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+}
+
+.overview-muted {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--wallet-text-muted);
+}
+
+
+/* =========================================
+   BUDGET PROGRESS
+========================================= */
+
+.budget-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  h3 {
+    margin: 0;
+  }
+
+  strong {
+    font-size: 18px;
+  }
+}
+
+.overview-progress-track {
+  width: 100%;
+  height: 14px;
+
+  background: var(--wallet-blue);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.overview-progress-fill {
+  height: 100%;
+
+  background: var(--wallet-navy);
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
+}
+
+.overview-progress-fill.progress-exceeded {
+  background: #b83232;
+}
+
+
+/* =========================================
+   TEMPORARY CHART PLACEHOLDER
+========================================= */
+
+.chart-placeholder {
+  text-align: center;
+  padding: 45px 20px;
+
+  ion-icon {
+    font-size: 42px;
+    color: var(--wallet-navy);
+  }
+
+  p {
+    color: var(--wallet-text-muted);
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE SPENDING OVERVIEW
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .overview-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .wallet-tabs {
+    margin-bottom: 24px;
+  }
+
+  .wallet-tab {
+    font-size: 13px;
+    gap: 6px;
+    padding: 10px 6px;
+  }
+
+  .overview-summary-grid {
+    gap: 12px;
+  }
+
+  .overview-card {
+    padding: 18px;
+    min-height: 130px;
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+
+  .overview-filters,
+  .overview-panel {
+    padding: 16px;
+  }
+
+  .overview-heading h2 {
+    font-size: 23px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .overview-summary-grid,
+  .overview-filters {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================
+   SPENDING OVERVIEW CHARTS
+========================================= */
+
+.overview-charts-grid {
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 24px;
+
+  margin-bottom: 24px;
+
+}
+
+.spending-chart-panel {
+
+  min-width: 0;
+  margin-bottom: 0;
+
+}
+
+.overview-chart-heading {
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-bottom: 24px;
+
+  >ion-icon {
+
+    font-size: 26px;
+    color: #557fc4;
+    flex-shrink: 0;
+
+  }
+
+  h3 {
+
+    margin: 0 0 8px;
+
+    color: #101e5d;
+    font-size: 19px;
+    font-weight: 700;
+
+  }
+
+  p {
+
+    margin: 0;
+
+    color: #53658c;
+    font-size: 13px;
+    line-height: 1.5;
+
+  }
+
+}
+
+/* =========================================
+   DOUGHNUT CHART
+========================================= */
+
+.spending-doughnut-container {
+
+  position: relative;
+
+  width: 100%;
+  max-width: 340px;
+  height: 280px;
+
+  margin: 0 auto 25px;
+
+}
+
+.doughnut-center {
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  pointer-events: none;
+  text-align: center;
+
+  span {
+
+    font-size: 12px;
+    color: #53658c;
+
+  }
+
+  strong {
+
+    font-size: clamp(14px, 2vw, 21px);
+    font-weight: 700;
+
+    color: #101e5d;
+    white-space: nowrap;
+
+  }
+
+}
+
+/* =========================================
+   CATEGORY BREAKDOWN LEGEND
+========================================= */
+
+.spending-category-list {
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+.spending-category-row {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) auto 46px;
+
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid rgba(16, 30, 93, 0.07);
+
+  font-size: 13px;
+
+}
+
+.spending-category-row:last-child {
+
+  border-bottom: none;
+
+}
+
+.spending-category-name {
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #101e5d;
+
+}
+
+.category-color {
+
+  display: inline-block;
+
+  width: 11px;
+  height: 11px;
+
+  border-radius: 3px;
+  flex-shrink: 0;
+
+}
+
+.category-amount {
+
+  color: #101e5d;
+  font-weight: 600;
+  text-align: right;
+
+}
+
+.category-percentage {
+
+  color: #53658c;
+  text-align: right;
+
+}
+
+/* =========================================
+   HORIZONTAL BAR CHART
+========================================= */
+
+.spending-bar-container {
+
+  position: relative;
+
+  width: 100%;
+  height: 480px;
+
+}
+
+/* =========================================
+   MONTHLY SPENDING INSIGHTS
+========================================= */
+
+.monthly-insights-panel {
+
+  padding: 26px;
+  margin-bottom: 24px;
+
+  background: #d2e6ff;
+  border-radius: 18px;
+
+}
+
+.monthly-insights-heading {
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-bottom: 24px;
+
+  >ion-icon {
+
+    font-size: 28px;
+    color: #101e5d;
+    flex-shrink: 0;
+
+  }
+
+  h3 {
+
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #101e5d;
+
+  }
+
+  p {
+
+    margin: 0;
+
+    color: #53658c;
+    font-size: 14px;
+    line-height: 1.5;
+
+  }
+
+}
+
+.monthly-insights-grid {
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+}
+
+.monthly-insight-card {
+
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 13px;
+
+}
+
+.monthly-insight-icon {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: #d2e6ff;
+  border-radius: 12px;
+
+  color: #101e5d;
+  flex-shrink: 0;
+
+  ion-icon {
+
+    font-size: 24px;
+
+  }
+
+}
+
+.monthly-insight-content {
+
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+
+    margin: 0 0 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #101e5d;
+
+  }
+
+  p {
+
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #53658c;
+
+  }
+
+}
+
+.insight-warning {
+
+  border-left: 4px solid #b83232;
+
+}
+
+.insight-warning .monthly-insight-icon {
+
+  background: #fce7e7;
+  color: #b83232;
+
+}
+
+/* =========================================
+   RESPONSIVE CHARTS AND INSIGHTS
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .overview-charts-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .overview-charts-grid {
+
+    gap: 18px;
+
+  }
+
+  .spending-doughnut-container {
+
+    height: 240px;
+
+  }
+
+  .spending-bar-container {
+
+    height: 380px;
+
+  }
+
+  .monthly-insights-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .monthly-insights-panel {
+
+    padding: 16px;
+
+  }
+
+  .monthly-insight-card {
+
+    padding: 16px;
+    gap: 12px;
+
+  }
+
+  .spending-category-row {
+
+    font-size: 12px;
+    gap: 7px;
+
+  }
+
+  .monthly-insight-icon {
+
+    width: 38px;
+    height: 38px;
+
+  }
+
+}
+
 /* Popover styling - must be global, see note below */
-
-

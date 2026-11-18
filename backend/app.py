@@ -15,9 +15,17 @@ from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from db import get_db_connection
-from budget_forecast import generate_forecast
+from budget_forecast import (
+    generate_forecast,
+    CATEGORY_COLORS
+)
 from ai.predict import predict_expense_category
 
+from notification_service import (
+    create_notification,
+    check_budget_alerts,
+    create_forecast_notifications
+)
 app = Flask(__name__)
 
 
@@ -293,6 +301,7 @@ def logout():
 
 EXPENSE_CATEGORIES = {
     "Food & Dining",
+    "Groceries",
     "Transportation",
     "Entertainment",
     "Education",
@@ -392,6 +401,24 @@ def add_expense():
         )
 
         expense_id = cursor.lastrowid
+
+        # Generate expense notification
+        create_notification(
+            cursor,
+            g.current_user["id"],
+            "Expense Recorded",
+            f"Your expense '{expense_name}' of "
+            f"CA${amount:,.2f} has been successfully recorded.",
+            "activity",
+            f"expense-recorded-{expense_id}"
+        )
+
+        # Check monthly budget status
+        check_budget_alerts(
+            cursor,
+            g.current_user["id"]
+        )
+
         conn.commit()
 
         cursor.execute(
@@ -486,37 +513,76 @@ def get_expense_summary():
 # DELETE EXPENSE
 # ==========================================
 
+
 @app.delete("/api/expenses/<int:expense_id>")
 @login_required
 def delete_expense(expense_id):
 
+    user_id = g.current_user["id"]
+
     conn = get_db_connection()
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
 
     try:
+
+        # Retrieve expense details before deleting
+        cursor.execute(
+            """
+            SELECT expense_name, amount
+            FROM expenses
+            WHERE id = %s AND user_id = %s
+            """,
+            (expense_id, user_id)
+        )
+
+        expense = cursor.fetchone()
+
+        if expense is None:
+            return jsonify({
+                "message": "Expense not found"
+            }), 404
+
         cursor.execute(
             """
             DELETE FROM expenses
             WHERE id = %s AND user_id = %s
             """,
-            (expense_id, g.current_user["id"])
+            (expense_id, user_id)
         )
 
-        deleted_count = cursor.rowcount
-        conn.commit()
-
-        if deleted_count == 0:
+        if cursor.rowcount == 0:
+            conn.rollback()
             return jsonify({
                 "message": "Expense not found"
             }), 404
+
+        # Generate deletion notification
+        create_notification(
+            cursor,
+            user_id,
+            "Expense Deleted",
+            f"Your expense '{expense['expense_name']}' "
+            f"of CA${expense['amount']:,.2f} "
+            f"has been deleted successfully.",
+            "activity"
+        )
+
+        check_budget_alerts(cursor, user_id)
+
+        conn.commit()
 
         return jsonify({
             "message": "Expense deleted successfully"
         }), 200
 
     except mysql.connector.Error:
+
         conn.rollback()
-        app.logger.exception("Failed to delete expense")
+
+        app.logger.exception(
+            "Failed to delete expense"
+        )
+
         return jsonify({
             "message": "Unable to delete expense"
         }), 500
@@ -616,6 +682,22 @@ def update_expense(expense_id):
 
             if cursor.fetchone() is None:
                 return jsonify({"message": "Expense not found"}), 404
+
+        # Generate expense update notification
+        create_notification(
+            cursor,
+            g.current_user["id"],
+            "Expense Updated",
+            f"Your expense '{expense_name}' has been "
+            f"updated successfully to CA${amount:,.2f}.",
+            "activity"
+        )
+
+        # Check monthly budget status
+        check_budget_alerts(
+            cursor,
+            g.current_user["id"]
+        )
 
         conn.commit()
 
@@ -739,9 +821,25 @@ def save_monthly_budget():
         }), 400
 
     conn = get_db_connection()
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
 
     try:
+        # Check whether a budget already exists
+        cursor.execute(
+            """
+            SELECT id, budget_amount
+            FROM monthly_budgets
+            WHERE user_id = %s
+            AND budget_month = %s
+            """,
+            (
+                g.current_user["id"],
+                budget_month
+            )
+        )
+
+        existing_budget = cursor.fetchone()
+
         cursor.execute(
             """
             INSERT INTO monthly_budgets
@@ -755,6 +853,37 @@ def save_monthly_budget():
                 budget_month,
                 str(amount)
             )
+        )
+
+        # Generate monthly budget notification
+        month_label = budget_month.strftime("%B %Y")
+
+        if existing_budget is None:
+
+            create_notification(
+                cursor,
+                g.current_user["id"],
+                "Budget Created",
+                f"Your monthly budget of CA${amount:,.2f} "
+                f"for {month_label} has been created.",
+                "activity"
+            )
+
+        elif existing_budget["budget_amount"] != amount:
+
+            create_notification(
+                cursor,
+                g.current_user["id"],
+                "Budget Update",
+                f"Your monthly budget for {month_label} "
+                f"has been updated to CA${amount:,.2f}.",
+                "activity"
+            )
+
+        # Check whether the current budget requires alerts
+        check_budget_alerts(
+            cursor,
+            g.current_user["id"]
         )
 
         conn.commit()
@@ -784,6 +913,7 @@ def save_monthly_budget():
 # AI BUDGET FORECASTING
 # ==========================================
 
+
 @app.get("/api/forecast")
 @login_required
 def get_budget_forecast():
@@ -793,6 +923,42 @@ def get_budget_forecast():
         user_id = g.current_user["id"]
 
         forecast = generate_forecast(user_id)
+
+        # Generate notifications for successful forecasts
+        if forecast.get("status") == "success":
+
+            conn = None
+            cursor = None
+
+            try:
+
+                conn = get_db_connection()
+                cursor = conn.cursor(dictionary=True)
+
+                create_forecast_notifications(
+                    cursor,
+                    user_id,
+                    forecast
+                )
+
+                conn.commit()
+
+            except Exception:
+
+                if conn is not None:
+                    conn.rollback()
+
+                app.logger.exception(
+                    "Failed to generate forecast notifications"
+                )
+
+            finally:
+
+                if cursor is not None:
+                    cursor.close()
+
+                if conn is not None:
+                    conn.close()
 
         return jsonify(forecast), 200
 
@@ -806,6 +972,549 @@ def get_budget_forecast():
             "message": "Unable to generate budget forecast"
         }), 500
 
+
+
+# ==========================================
+# NOTIFICATION MANAGEMENT
+# ==========================================
+
+@app.get("/api/notifications")
+@login_required
+def get_notifications():
+
+    user_id = g.current_user["id"]
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+
+        # Generate relevant budget alerts
+        check_budget_alerts(cursor, user_id)
+
+        conn.commit()
+
+        # Retrieve user's notifications
+        cursor.execute(
+            """
+            SELECT
+                id,
+                title,
+                message,
+                type,
+                is_read,
+                created_at
+            FROM notifications
+            WHERE user_id = %s
+            ORDER BY created_at DESC, id DESC
+            """,
+            (user_id,)
+        )
+
+        rows = cursor.fetchall()
+
+        notifications = [
+            {
+                "id": row["id"],
+                "title": row["title"],
+                "message": row["message"],
+                "type": row["type"],
+                "is_read": bool(row["is_read"]),
+                "created_at": row["created_at"].isoformat()
+            }
+            for row in rows
+        ]
+
+        unread_count = sum(
+            1 for item in notifications
+            if not item["is_read"]
+        )
+
+        return jsonify({
+            "notifications": notifications,
+            "unread_count": unread_count
+        }), 200
+
+    except mysql.connector.Error:
+
+        conn.rollback()
+
+        app.logger.exception(
+            "Failed to retrieve notifications"
+        )
+
+        return jsonify({
+            "message": "Unable to retrieve notifications"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+# ==========================================
+# MARK INDIVIDUAL NOTIFICATION AS READ
+# ==========================================
+
+@app.put("/api/notifications/<int:notification_id>/read")
+@login_required
+def mark_notification_as_read(notification_id):
+
+    user_id = g.current_user["id"]
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+
+        cursor.execute(
+            """
+            SELECT id
+            FROM notifications
+            WHERE id = %s AND user_id = %s
+            """,
+            (notification_id, user_id)
+        )
+
+        if cursor.fetchone() is None:
+            return jsonify({
+                "message": "Notification not found"
+            }), 404
+
+        cursor.execute(
+            """
+            UPDATE notifications
+            SET is_read = 1
+            WHERE id = %s
+            AND user_id = %s
+            """,
+            (notification_id, user_id)
+        )
+
+        conn.commit()
+
+        return jsonify({
+            "message": "Notification marked as read"
+        }), 200
+
+    except mysql.connector.Error:
+
+        conn.rollback()
+
+        app.logger.exception(
+            "Failed to update notification"
+        )
+
+        return jsonify({
+            "message": "Unable to update notification"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+# ==========================================
+# MARK ALL NOTIFICATIONS AS READ
+# ==========================================
+
+@app.put("/api/notifications/read-all")
+@login_required
+def mark_all_notifications_as_read():
+
+    user_id = g.current_user["id"]
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+
+        cursor.execute(
+            """
+            UPDATE notifications
+            SET is_read = 1
+            WHERE user_id = %s
+            AND is_read = 0
+            """,
+            (user_id,)
+        )
+
+        updated_count = cursor.rowcount
+
+        conn.commit()
+
+        return jsonify({
+            "message": "All notifications marked as read",
+            "updated_count": updated_count
+        }), 200
+
+    except mysql.connector.Error:
+
+        conn.rollback()
+
+        app.logger.exception(
+            "Failed to update notifications"
+        )
+
+        return jsonify({
+            "message": "Unable to update notifications"
+        }), 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+# ==========================================
+# MONTHLY SPENDING OVERVIEW
+# ==========================================
+
+@app.get("/api/spending-overview")
+@login_required
+def get_spending_overview():
+
+    # Validate the selected month.
+    selected_month = request.args.get("month")
+
+    month_start = parse_budget_month(
+        selected_month
+    )
+
+    if month_start is None:
+
+        return jsonify({
+            "message": "Month must be in YYYY-MM format"
+        }), 400
+
+    today = date.today()
+    current_month = today.replace(day=1)
+
+    # Prevent selecting future months.
+    if month_start > current_month:
+
+        return jsonify({
+            "message": "Please select a current or previous month."
+        }), 400
+
+    user_id = g.current_user["id"]
+
+    # Calculate the beginning of the next month.
+    if month_start.month == 12:
+
+        month_end = date(
+            month_start.year + 1,
+            1,
+            1
+        )
+
+    else:
+
+        month_end = date(
+            month_start.year,
+            month_start.month + 1,
+            1
+        )
+
+    # Exclude future-dated expenses.
+    spending_cutoff = min(
+        month_end,
+        today + timedelta(days=1)
+    )
+
+    days_elapsed = (
+        spending_cutoff - month_start
+    ).days
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+
+        # ======================================
+        # RETRIEVE EXPENSES BY CATEGORY
+        # ======================================
+
+        cursor.execute(
+            """
+            SELECT
+                category,
+                SUM(amount) AS total_amount,
+                COUNT(*) AS expense_count
+            FROM expenses
+            WHERE user_id = %s
+              AND expense_date >= %s
+              AND expense_date < %s
+            GROUP BY category
+            """,
+            (
+                user_id,
+                month_start,
+                spending_cutoff
+            )
+        )
+
+        rows = cursor.fetchall()
+
+        category_totals = {
+            row["category"]: row["total_amount"]
+            for row in rows
+        }
+
+        total_expenses = sum(
+            category_totals.values(),
+            Decimal("0.00")
+        )
+
+        transaction_count = sum(
+            row["expense_count"]
+            for row in rows
+        )
+
+        # ======================================
+        # CATEGORY BREAKDOWN
+        # ======================================
+
+        categories = []
+
+        for category in sorted(
+            EXPENSE_CATEGORIES | set(category_totals)
+        ):
+
+            amount = category_totals.get(
+                category,
+                Decimal("0.00")
+            )
+
+            percentage = (
+                round(
+                    float(amount / total_expenses * 100),
+                    1
+                )
+                if total_expenses > 0
+                else 0
+            )
+
+            categories.append({
+                "name": category,
+                "amount": float(amount),
+                "percentage": percentage,
+                "color": CATEGORY_COLORS.get(
+                    category,
+                    "#91A0B5"
+                )
+            })
+
+        categories.sort(
+            key=lambda item: item["amount"],
+            reverse=True
+        )
+
+        # ======================================
+        # RETRIEVE SELECTED MONTH'S BUDGET
+        # ======================================
+
+        cursor.execute(
+            """
+            SELECT budget_amount
+            FROM monthly_budgets
+            WHERE user_id = %s
+              AND budget_month = %s
+            """,
+            (
+                user_id,
+                month_start
+            )
+        )
+
+        budget_row = cursor.fetchone()
+
+        monthly_budget = (
+            budget_row["budget_amount"]
+            if budget_row
+            else None
+        )
+
+        remaining_budget = (
+            round(
+                monthly_budget - total_expenses,
+                2
+            )
+            if monthly_budget is not None
+            else None
+        )
+
+        budget_usage = (
+            round(
+                float(
+                    total_expenses / monthly_budget * 100
+                ),
+                1
+            )
+            if monthly_budget is not None
+            and monthly_budget > 0
+            else None
+        )
+
+        # ======================================
+        # AVERAGE DAILY SPENDING
+        # ======================================
+
+        average_daily_spending = (
+            round(
+                total_expenses / days_elapsed,
+                2
+            )
+            if days_elapsed > 0
+            else Decimal("0.00")
+        )
+
+        # ======================================
+        # MONTHLY SPENDING INSIGHTS
+        # ======================================
+
+        insights = []
+
+        active_categories = [
+            item for item in categories
+            if item["amount"] > 0
+        ]
+
+        if active_categories:
+
+            highest = active_categories[0]
+
+            insights.append({
+                "type": "highest_category",
+                "title": "Highest Spending Category",
+                "message": (
+                    f"You spent CA${highest['amount']:,.2f} "
+                    f"on {highest['name']}, accounting for "
+                    f"{highest['percentage']}% of your "
+                    f"monthly expenses."
+                )
+            })
+
+            insights.append({
+                "type": "average_daily",
+                "title": "Average Daily Spending",
+                "message": (
+                    f"Your average daily spending was "
+                    f"CA${average_daily_spending:,.2f}."
+                )
+            })
+
+            if len(active_categories) > 1:
+
+                lowest = active_categories[-1]
+
+                insights.append({
+                    "type": "lowest_category",
+                    "title": "Lowest Spending Category",
+                    "message": (
+                        f"You spent the least on "
+                        f"{lowest['name']}, with a total "
+                        f"of CA${lowest['amount']:,.2f} "
+                        f"among categories with expenses."
+                    )
+                })
+
+        # ======================================
+        # MONTHLY BUDGET STATUS
+        # ======================================
+
+        if monthly_budget is None:
+
+            insights.append({
+                "type": "no_budget",
+                "title": "No Monthly Budget",
+                "message": (
+                    "A monthly budget was not set "
+                    "for this period."
+                )
+            })
+
+        elif remaining_budget < 0:
+
+            insights.append({
+                "type": "over_budget",
+                "title": "Budget Exceeded",
+                "message": (
+                    f"Your recorded expenses exceeded "
+                    f"your monthly budget by "
+                    f"CA${abs(remaining_budget):,.2f}."
+                )
+            })
+
+        else:
+
+            insights.append({
+                "type": "within_budget",
+                "title": "Monthly Budget Status",
+                "message": (
+                    f"You used {budget_usage}% of your "
+                    f"monthly budget, leaving "
+                    f"CA${remaining_budget:,.2f}."
+                )
+            })
+
+        # ======================================
+        # FINAL API RESPONSE
+        # ======================================
+
+        return jsonify({
+
+            "status": "success",
+
+            "month": selected_month,
+
+            "month_label": month_start.strftime(
+                "%B %Y"
+            ),
+
+            "total_expenses": float(total_expenses),
+
+            "transaction_count": transaction_count,
+
+            "monthly_budget": (
+                float(monthly_budget)
+                if monthly_budget is not None
+                else None
+            ),
+
+            "remaining_budget": (
+                float(remaining_budget)
+                if remaining_budget is not None
+                else None
+            ),
+
+            "budget_usage": budget_usage,
+
+            "average_daily_spending": float(
+                average_daily_spending
+            ),
+
+            "days_elapsed": days_elapsed,
+
+            "categories": categories,
+
+            "insights": insights
+
+        }), 200
+
+    except mysql.connector.Error:
+
+        app.logger.exception(
+            "Failed to retrieve spending overview"
+        )
+
+        return jsonify({
+            "message": "Unable to retrieve spending overview"
+        }), 500
+
+    finally:
+
+        cursor.close()
+        conn.close()
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
