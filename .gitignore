@@ -69,8 +69,9 @@ testem.log
 .DS_Store
 Thumbs.db
 
-# Python virtual environment
-backend/.venv/
+# Python virtual environments
+.venv/
+venv/
 
 # Python cache
 __pycache__/
